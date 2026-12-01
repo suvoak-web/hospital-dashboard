@@ -256,7 +256,7 @@ font-family:var(--pt-sans);color:var(--pt-ink);max-width:1180px;margin-inline:au
  <div class="fig"><div class="lab"><i class="stk" style="--c:var(--stk-pp)"></i>สร้างเสริมสุขภาพฯ (PP)</div><div class="big" id="t-pp" data-source="revenue" data-field="pp_m" data-where="fy=2569">—</div><div class="d">ล้านบาท ปีงบ 2569</div></div>
 </div>
 <div class="grid">
- <div class="panel" id="c-rev"><h3>รายรับ UC จาก สปสช. รายปี</h3><p class="note">ล้านบาท ตามปีงบที่โอน (รายงาน ID 1825) ช่วงปี 2562–2565 อยู่ราว 60–63 ล้านบาท · แท่งจาง 2570* คือยอดโอนถึง 1 ธ.ค. 2569 (ยังไม่ครบปี)</p><div class="chart" id="ch-rev" data-source="revenue"></div></div>
+ <div class="panel" id="c-rev"><h3>รายรับ UC จาก สปสช. รายปี</h3><p class="note">ล้านบาท ตามปีงบที่โอน (รายงาน ID 1825) ช่วงปี 2562–2565 อยู่ราว 60–63 ล้านบาท · เส้นประคือค่าเฉลี่ยปีที่ครบปี (ไม่รวม 2570*) · แท่งจาง 2570* คือยอดโอนถึง 1 ธ.ค. 2569 (ยังไม่ครบปี)</p><div class="chart" id="ch-rev" data-source="revenue"></div></div>
  <div class="panel" id="c-cat"><h3>แยกตามกองทุนหลัก</h3><p class="note">ล้านบาท ปีงบ 2560–2569 (รายงาน ID 1826) กองทุนผู้ป่วยนอกลดลงต่อเนื่องตั้งแต่ปี 2564 · เส้นประไปจุด 2570* คือยอดโอนถึง 1 ธ.ค. 2569 ยังไม่ครบปี</p><div class="legend" id="lg-cat"></div><div class="chart" id="ch-cat" data-source="revenue"></div></div>
 </div>
 <div class="panel" id="c-fee"><h3>รายการจ่ายตามรายการบริการ รายปี</h3><p class="note">บาท ได้แก่ OPAE (ID 1605), ค่าพาหนะส่งต่อ (ID 1632), อุปกรณ์/อวัยวะเทียม (ID 1085) และยาสมุนไพร (ID 1203) ปี 2567 ไม่มีข้อมูล OPAE และค่าพาหนะในระบบ · ปี 2570* ถึงเดือนที่ส่ง พ.ย. 2569</p>
@@ -464,6 +464,9 @@ function bars(el,rows,xk,yk,opt={}){el.replaceChildren();const W=el.clientWidth;
  const hl=svg.append('rect').attr('y',m.t).attr('height',H-m.t-m.b).attr('width',x.step()).style('fill','var(--pt-grid)').style('opacity',0);
  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x',r=>x(r[xk])-x.step()*x.paddingOuter()/2).attr('width',x.step()).attr('y',m.t).attr('height',H-m.t-m.b).style('fill','transparent')
  .on('mousemove',(ev,r)=>{hl.attr('x',x(r[xk])-(x.step()-x.bandwidth())/2).style('opacity',.6);showTip(ev,opt.tip(r))}).on('mouseleave',()=>{hl.style('opacity',0);hide()});
+ if(opt.mean!=null){const my=y(opt.mean.v);const g=svg.append('g').style('pointer-events','none');
+  g.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',my).attr('y2',my).style('stroke','var(--pt-ink)').attr('stroke-width',1.2).attr('stroke-dasharray','5 4').style('opacity',.55);
+  g.append('text').attr('x',m.l+4).attr('y',my-6).style('font-size','12px').style('font-weight','600').style('fill','var(--pt-ink)').style('paint-order','stroke').style('stroke','var(--pt-panel)').attr('stroke-width',4).text(opt.mean.label);}
  hl.lower();}
 
 function lines(el,rows,xk,series,opt={}){el.replaceChildren();const W=el.clientWidth;if(!W||!rows.length)return;rows=rows.map(r=>r.partial&&!String(r[xk]).endsWith('*')?{...r,[xk]:r[xk]+'*'}:r);const H=opt.h||250,m={t:14,r:14,b:30,l:opt.l||44};
@@ -514,7 +517,8 @@ function draw(){
  if(rev.length){const r=rev.find(x=>x.fy===2569);setTxt('#t-uc',mM(r.total_m));setTxt('#t-op',mM(r.op_m));setTxt('#t-ip',mM(r.ip_m));setTxt('#t-pp',mM(r.pp_m));}
  if(rc.status==='ok'){const a=rc.data[0];setTxt('#t-uc-d',pf(a.uc_change_pct)+' จากปี 2568',a.uc_change_pct>=0?'ok':'bad');setTxt('#t-op-d',d3.format('+,.1f')(a.op_change_m)+' ล้าน จากปี 2563',a.op_change_m>=0?'ok':'bad');setTxt('#t-ip-d',d3.format('+,.1f')(a.ip_change_m)+' ล้าน จากปี 2563',a.ip_change_m>=0?'ok':'bad');}
  if(tab==='overview'){
-  if(rev.length)bars($('#ch-rev'),rev.map(r=>({...r,lab:r.partial?r.fy+'*':String(r.fy)})),'lab','total_m',{yf:d3.format(',.0f'),color:r=>r.partial?'color-mix(in srgb,var(--pt-jade) 22%,var(--pt-panel))':r.fy===2569?'var(--pt-jade)':'color-mix(in srgb,var(--pt-jade) 45%,var(--pt-panel))',tip:r=>r.partial?['ปีงบ '+r.fy+'* (ยังไม่ครบปี)','โอนแล้วถึง '+r.asof+': '+mM(r.total_m)+'บาท']:['ปีงบ '+r.fy,'รายรับ UC: '+mM(r.total_m)+'บาท']});else if(R.status==='error')fail($('#ch-rev'));
+  const full=rev.filter(r=>!r.partial),avg=d3.mean(full,r=>r.total_m);
+  if(rev.length)bars($('#ch-rev'),rev.map(r=>({...r,lab:r.partial?r.fy+'*':String(r.fy)})),'lab','total_m',{mean:{v:avg,label:'เฉลี่ย '+d3.min(full,r=>r.fy)+'–'+d3.max(full,r=>r.fy)+' = '+d3.format(',.1f')(avg)+' ล้าน'},yf:d3.format(',.0f'),color:r=>r.partial?'color-mix(in srgb,var(--pt-jade) 22%,var(--pt-panel))':r.fy===2569?'var(--pt-jade)':'color-mix(in srgb,var(--pt-jade) 45%,var(--pt-panel))',tip:r=>r.partial?['ปีงบ '+r.fy+'* (ยังไม่ครบปี)','โอนแล้วถึง '+r.asof+': '+mM(r.total_m)+'บาท']:['ปีงบ '+r.fy,'รายรับ UC: '+mM(r.total_m)+'บาท',(r.total_m>=avg?'สูงกว่า':'ต่ำกว่า')+'ค่าเฉลี่ย '+d3.format('.1%')(Math.abs(r.total_m/avg-1))]});else if(R.status==='error')fail($('#ch-rev'));
   const ser=[{k:'op_m',n:'ผู้ป่วยนอก',c:'var(--stk-uc)'},{k:'ip_m',n:'ผู้ป่วยใน',c:'var(--stk-ip)'},{k:'pp_m',n:'สร้างเสริมสุขภาพ',c:'var(--stk-pp)'},{k:'capex_m',n:'งบลงทุน',c:'var(--stk-cap)'},{k:'cr_m',n:'Central reimburse',c:'var(--stk-spec)'},{k:'thai_m',n:'แผนไทย',c:'var(--stk-ontop)'}];
   legend('#lg-cat',ser);
   if(rev.length)lines($('#ch-cat'),rev.filter(r=>r.op_m!=null),'fy',ser,{yf:d3.format(',.0f'),vf:v=>mM(v)});
