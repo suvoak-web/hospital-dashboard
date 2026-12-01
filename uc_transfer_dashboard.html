@@ -118,7 +118,7 @@ tr.fund-row.on td{background:#dbeafe}
   </div>
   <div id="qBlock" class="card p-4 mb-5">
     <h3 class="font-semibold">เงินเข้าบัญชีรวม แยกไตรมาส</h3>
-    <p class="text-xs text-slate-400 mb-2">ใช้วางแผนจ่ายรายงวด · Q1 = ต.ค.–ธ.ค. · ปี 69 ปิดครบ Q4 แล้ว (เงินเข้าหลัง 22 ก.ย. ไม่ขยับยอดรวม)</p>
+    <p class="text-xs text-slate-400 mb-2">ใช้วางแผนจ่ายรายงวด · Q1 = ต.ค.–ธ.ค. · ปี 70* Q1 ถึง 1 ธ.ค. 2569 ยังไม่ครบไตรมาส · Q2–Q4 ยังไม่เริ่ม</p>
     <canvas id="cCash" height="120"></canvas>
     <div class="overflow-x-auto mt-3">
       <table class="w-full text-sm">
@@ -128,6 +128,7 @@ tr.fund-row.on td{background:#dbeafe}
           <tr class="border-t"><td class="p-2">2567</td><td class="text-right p-2">23.26</td><td class="text-right p-2">9.11</td><td class="text-right p-2">8.53</td><td class="text-right p-2">16.70</td><td class="text-right p-2 font-semibold">56.80</td></tr>
           <tr class="border-t"><td class="p-2">2568</td><td class="text-right p-2">23.42</td><td class="text-right p-2">17.18</td><td class="text-right p-2">7.46</td><td class="text-right p-2">1.95</td><td class="text-right p-2 font-semibold">50.00</td></tr>
           <tr class="border-t bg-emerald-50"><td class="p-2">2569</td><td class="text-right p-2">21.21</td><td class="text-right p-2">21.17</td><td class="text-right p-2">5.45</td><td class="text-right p-2">4.30</td><td class="text-right p-2 font-semibold">52.13</td></tr>
+          <tr class="border-t bg-sky-50 font-semibold"><td class="p-2">2570*</td><td class="text-right p-2">11.21</td><td class="text-right p-2">—</td><td class="text-right p-2">—</td><td class="text-right p-2">—</td><td class="text-right p-2">11.21</td></tr>
         </tbody>
       </table>
     </div>
@@ -283,7 +284,7 @@ function clearY70Upload(){
 
 const years=['2566','2567','2568','2569'];
 const qLabel=['Q1','Q2','Q3','Q4'];
-const cashQ={2566:[27.60,19.25,2.36,5.56],2567:[23.26,9.11,7.73,16.70],2568:[23.42,17.18,7.46,1.95],2569:[21.21,21.17,5.45,4.30]};
+const cashQ={2566:[27.60,19.25,2.36,5.56],2567:[23.26,9.11,7.73,16.70],2568:[23.42,17.18,7.46,1.95],2569:[21.21,21.17,5.45,4.30],2570:[11.21,null,null,null]};
 const funds={
   op:{name:'OP เหมาจ่าย', color:'#1D6FA4', annual:[27.21,24.62,24.94,23.11],
       q:{2566:[14.52,13.59,0.00,-0.02],2567:[13.60,4.47,-0.02,6.49],2568:[12.93,10.80,1.19,0.00],2569:[11.98,9.99,-0.02,1.10]},
@@ -345,7 +346,8 @@ new Chart(document.getElementById('cCash'),{
     {label:'2566',data:cashQ[2566],backgroundColor:'#94A3B8'},
     {label:'2567',data:cashQ[2567],backgroundColor:'#1D6FA4'},
     {label:'2568',data:cashQ[2568],backgroundColor:'#C05621'},
-    {label:'2569',data:cashQ[2569],backgroundColor:'#0F6E56'}
+    {label:'2569',data:cashQ[2569],backgroundColor:'#0F6E56'},
+    {label:'2570* ถึง 1 ธ.ค.',data:cashQ[2570],backgroundColor:'#0369A1'}
   ]},
   options:{responsive:true,plugins:{legend:{position:'bottom',labels:{boxWidth:10}}},scales:{y:{beginAtZero:true}}}
 });
