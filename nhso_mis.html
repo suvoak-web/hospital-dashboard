@@ -110,7 +110,7 @@ font-family:var(--pt-sans);color:var(--pt-ink);max-width:1180px;margin-inline:au
 .pt #tb-tsub th.latest{color:var(--pt-ink);font-weight:600}
 @media (max-width:700px){.pt nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pt nav button{white-space:nowrap;flex:none}}
 .pt #tb-sub tr.sel td{background:color-mix(in srgb,var(--pt-jade) 10%,var(--pt-panel))}
-.pt .tip{position:absolute;pointer-events:none;background:var(--pt-panel);border:1px solid var(--pt-line);border-radius:10px;box-shadow:0 6px 24px color-mix(in srgb,var(--color-fg) 12%,transparent);padding:8px 12px;font-size:12.5px;white-space:nowrap;display:none;z-index:5}
+.pt .tip{position:fixed;pointer-events:none;background:var(--pt-panel);border:1px solid var(--pt-line);border-radius:10px;box-shadow:0 6px 24px color-mix(in srgb,var(--color-fg) 12%,transparent);padding:8px 12px;font-size:12.5px;white-space:nowrap;display:none;z-index:5}
 .pt .tip .t{color:var(--pt-mute);margin-bottom:2px}
 .pt .acts{margin:0;padding:0;list-style:none;counter-reset:a}
 .pt .acts li{counter-increment:a;display:grid;grid-template-columns:34px 1fr;gap:6px;padding:14px 0;border-top:1px solid var(--pt-grid);line-height:1.7}
@@ -445,7 +445,7 @@ document.querySelectorAll('.pt nav button').forEach(b=>b.addEventListener('click
 const named=location.hash.slice(1);const nb=named&&document.querySelector(`.pt nav [data-tab="${named}"]`);if(nb)nb.click();
 
 function showTip(ev,lines){tip.replaceChildren();lines.forEach((l,i)=>{const d=document.createElement('div');if(i===0)d.className='t';d.textContent=l;tip.appendChild(d)});
- tip.style.display='block';const pr=root.getBoundingClientRect();let x=ev.clientX-pr.left+14,y=ev.clientY-pr.top+14;if(x+tip.offsetWidth>pr.width)x=ev.clientX-pr.left-tip.offsetWidth-14;tip.style.left=x+'px';tip.style.top=y+'px';}
+ tip.style.display='block';const vw=document.documentElement.clientWidth,vh=document.documentElement.clientHeight;let x=ev.clientX+14,y=ev.clientY+14;if(x+tip.offsetWidth>vw-8)x=ev.clientX-tip.offsetWidth-14;if(y+tip.offsetHeight>vh-8)y=ev.clientY-tip.offsetHeight-14;tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px';}
 const hide=()=>tip.style.display='none';
 function axis(g){g.attr('font-size',null).attr('font-family',null);g.selectAll('text').style('fill','var(--pt-mute)').style('font-size','13px');g.selectAll('line,path').style('stroke','var(--pt-line)');}
 function grid(svg,y,x0,x1){svg.append('g').selectAll('line').data(y.ticks(4)).join('line').attr('x1',x0).attr('x2',x1).attr('y1',y).attr('y2',y).style('stroke','var(--pt-grid)');}
@@ -598,7 +598,7 @@ function trend(){const el=$('#ch-subtrend');const all=rows();if(!all.length)retu
  svg.append('g').selectAll('rect').data(data.filter(d=>d.v!=null)).join('rect').attr('x',d=>xs(d.y)+off).attr('width',bw).attr('y',d=>ys(d.v)).attr('height',d=>ys(0)-ys(d.v)).attr('rx',Math.min(6,bw/2)).style('fill',d=>d.y===2569?PT_STK(x.category):'color-mix(in srgb,'+PT_STK(x.category)+' 42%,var(--pt-panel))');
  svg.append('g').selectAll('text').data(data.filter(d=>d.v!=null)).join('text').attr('x',d=>xs(d.y)+xs.bandwidth()/2).attr('y',d=>ys(d.v)-6).attr('text-anchor','middle').style('font-size','11.5px').style('fill','var(--pt-mute)').text(d=>d3.format('.3~s')(d.v));
  svg.append('g').selectAll('rect').data(data).join('rect').attr('x',d=>xs(d.y)).attr('width',xs.step()).attr('y',m.t).attr('height',H-m.t-m.b).style('fill','transparent')
- .on('mousemove',(ev,d)=>{tip.replaceChildren();const a=document.createElement('div');a.className='t';a.textContent='ปีงบ '+d.y;const b=document.createElement('div');b.textContent=!d.have?'ไม่มีข้อมูลใน MIS':(d.v==null?'ไม่ได้เบิก':nf(d.v)+(unit==='amt'?' บาท':' ครั้ง'));tip.append(a,b);tip.style.display='block';const pr=document.querySelector('.pt').getBoundingClientRect();let px=ev.clientX-pr.left+14;if(px+tip.offsetWidth>pr.width)px-=tip.offsetWidth+28;tip.style.left=px+'px';tip.style.top=(ev.clientY-pr.top+14)+'px'}).on('mouseleave',()=>tip.style.display='none');}
+ .on('mousemove',(ev,d)=>{tip.replaceChildren();const a=document.createElement('div');a.className='t';a.textContent='ปีงบ '+d.y;const b=document.createElement('div');b.textContent=!d.have?'ไม่มีข้อมูลใน MIS':(d.v==null?'ไม่ได้เบิก':nf(d.v)+(unit==='amt'?' บาท':' ครั้ง'));tip.append(a,b);tip.style.display='block';const vw=document.documentElement.clientWidth,vh=document.documentElement.clientHeight;let x=ev.clientX+14,y=ev.clientY+14;if(x+tip.offsetWidth>vw-8)x=ev.clientX-tip.offsetWidth-14;if(y+tip.offsetHeight>vh-8)y=ev.clientY-tip.offsetHeight-14;tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px';}).on('mouseleave',()=>tip.style.display='none');}
 dash.onData(()=>{const sc=dash.data('sub_calc');if(sc.status==='ok'){const v=sc.data[0];[['#t-sub-n','active_2569'],['#t-sub-up','up'],['#t-sub-down','down'],['#t-sub-gone','gone']].forEach(([id,k])=>{$(id).textContent=nf(v[k])})}
  if($('#sub').hidden)return;render();trend();});
 document.querySelector('.pt nav [data-tab="sub"]').addEventListener('click',()=>setTimeout(()=>{render();trend()},0));
@@ -632,7 +632,7 @@ const nf=d3.format(','),pf=v=>(v>0?'+':'')+d3.format(',.1f')(v)+'%';
 const S={svc:null,peer:null};
 const fmtAxis=v=>v>=1e6?d3.format('.3~s')(v/1e6)+' ล.':v>=1e3?d3.format('~s')(v/1e3)+'k':String(v);
 function showTip(ev,lines){tip.replaceChildren();lines.forEach((l,i)=>{const d=document.createElement('div');if(i===0)d.className='t';d.textContent=l;tip.appendChild(d)});
- tip.style.display='block';const pr=root.getBoundingClientRect();let x=ev.clientX-pr.left+14,y=ev.clientY-pr.top+14;if(x+tip.offsetWidth>pr.width)x=ev.clientX-pr.left-tip.offsetWidth-14;tip.style.left=x+'px';tip.style.top=y+'px';}
+ tip.style.display='block';const vw=document.documentElement.clientWidth,vh=document.documentElement.clientHeight;let x=ev.clientX+14,y=ev.clientY+14;if(x+tip.offsetWidth>vw-8)x=ev.clientX-tip.offsetWidth-14;if(y+tip.offsetHeight>vh-8)y=ev.clientY-tip.offsetHeight-14;tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px';}
 const hide=()=>{tip.style.display='none'};
 const tw=(svg,s)=>{const t=svg.append('text').style('font-size','13px').text(s);const w=t.node().getComputedTextLength();t.remove();return w};
 function fail(el,st){el.replaceChildren();if(st==='error'||st==='connect'||st==='declined'){const d=document.createElement('div');d.className='fail';d.textContent='Failed to load';el.appendChild(d)}}
@@ -812,7 +812,7 @@ function drawView(){
  const fv=v=>pct?d3.format(',.2~f')(v):(Math.abs(v)>=1e6?d3.format(',.2~f')(v/1e6)+' ล.':d3.format(',.0f')(v));
  ch.replaceChildren();chy.replaceChildren();
  const T=s=>s.style('font-size','12px').style('fill','var(--pt-mute)');
- const showTip=(e,lines)=>{tip.replaceChildren();lines.forEach((l,i)=>{const d=document.createElement('div');if(!i)d.className='t';d.textContent=l;tip.appendChild(d)});tip.style.display='block';const pr=document.querySelector('.pt').getBoundingClientRect();tip.style.left=(e.clientX-pr.left+12)+'px';tip.style.top=(e.clientY-pr.top+12)+'px'};
+ const showTip=(e,lines)=>{tip.replaceChildren();lines.forEach((l,i)=>{const d=document.createElement('div');if(!i)d.className='t';d.textContent=l;tip.appendChild(d)});tip.style.display='block';const ev=e;const vw=document.documentElement.clientWidth,vh=document.documentElement.clientHeight;let x=ev.clientX+14,y=ev.clientY+14;if(x+tip.offsetWidth>vw-8)x=ev.clientX-tip.offsetWidth-14;if(y+tip.offsetHeight>vh-8)y=ev.clientY-tip.offsetHeight-14;tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px'};
  const hide=()=>{tip.style.display='none'};
  const split=!lc&&rows.length===1&&nums.length>1;if(split)mp.replaceChildren();
  if(mc&&(lc||split)){
