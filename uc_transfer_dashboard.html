@@ -54,12 +54,12 @@ tr.fund-row.on td{background:#dbeafe}
   <div id="y70Block" class="card p-4 mb-5 border-t-4 border-sky-700">
     <div class="flex flex-wrap justify-between gap-2 mb-3">
       <div>
-        <h3 class="font-semibold" id="y70Title">ปี 2570 แยกติดตาม — ถึง 26 พ.ย. 2569</h3>
+        <h3 class="font-semibold" id="y70Title">ปี 2570 แยกติดตาม — ถึง 1 ธ.ค. 2569</h3>
         <p class="text-xs text-slate-500">ปีงบใหม่ 1 ต.ค. 69 – 30 ก.ย. 70 · ยังไม่ครบเดือน ห้ามเทียบกับทั้งปี 66–69</p>
         <p class="text-xs text-slate-500 mt-1" id="y70Source">ตัวเลขเผยแพร่จาก statement ถึง 26 ต.ค. · อัปไฟล์ด้านขวาจะอัปเฉพาะเครื่องนี้</p>
       </div>
       <div class="text-right">
-        <div class="text-2xl font-bold text-sky-800" id="y70CashBig">10.44</div>
+        <div class="text-2xl font-bold text-sky-800" id="y70CashBig">11.21</div>
         <div class="text-xs text-slate-400">ล้านบาท เข้าบัญชี</div>
       </div>
     </div>
@@ -71,10 +71,10 @@ tr.fund-row.on td{background:#dbeafe}
       <span class="text-xs text-slate-500">อัปจากหน้านี้เห็นทันทีบนเบราว์เซอร์นี้</span>
     </div>
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
-      <div class="card p-3"><div class="text-xs text-slate-500">จัดสรร</div><div class="text-xl font-bold" id="y70Claim">10.50</div></div>
+      <div class="card p-3"><div class="text-xs text-slate-500">จัดสรร</div><div class="text-xl font-bold" id="y70Claim">11.27</div></div>
       <div class="card p-3"><div class="text-xs text-slate-500">หัก / ชะลอ</div><div class="text-xl font-bold" id="y70Deduct">0.059</div></div>
-      <div class="card p-3"><div class="text-xs text-slate-500">เข้าบัญชี</div><div class="text-xl font-bold text-sky-800" id="y70Cash">10.44</div></div>
-      <div class="card p-3"><div class="text-xs text-slate-500">เทียบ Q1 ปี 69</div><div class="text-xl font-bold" id="y70Pace">49%</div><div class="text-xs text-slate-400">ของ Q1/69 ที่เข้า 21.21</div></div>
+      <div class="card p-3"><div class="text-xs text-slate-500">เข้าบัญชี</div><div class="text-xl font-bold text-sky-800" id="y70Cash">11.21</div></div>
+      <div class="card p-3"><div class="text-xs text-slate-500">เทียบ Q1 ปี 69</div><div class="text-xl font-bold" id="y70Pace">53%</div><div class="text-xs text-slate-400">ของ Q1/69 ที่เข้า 21.21</div></div>
     </div>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
       <div class="overflow-x-auto">
@@ -97,7 +97,7 @@ tr.fund-row.on td{background:#dbeafe}
   <div id="yearBlock" class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
     <div class="card p-4">
       <h3 class="font-semibold">รายรับทั้งปี และยอดปี 2570 ถึงวันนี้</h3>
-      <p class="text-xs text-slate-400 mb-2">แท่งเขียว = UC ดำเนินงาน · เทา = เงินเข้าทั้งก้อน · 2570* เป็นยอดถึง 26 พ.ย. ยังไม่ครบปี</p>
+      <p class="text-xs text-slate-400 mb-2">แท่งเขียว = UC ดำเนินงาน · เทา = เงินเข้าทั้งก้อน · 2570* เป็นยอดถึง 1 ธ.ค. ยังไม่ครบปี</p>
       <canvas id="cYearAll" height="160"></canvas>
     </div>
     <div class="card p-4 overflow-x-auto">
@@ -167,17 +167,17 @@ tr.fund-row.on td{background:#dbeafe}
 <script>
 
 const y70Published={
-  asof:'26 พ.ย. 2569', source:'published',
-  months:[8.183,2.257,0,0,0,0],
+  asof:'1 ธ.ค. 2569', source:'published',
+  months:[8.183,2.862,0.167,0,0,0],
   funds:[
-    {name:'OP ไปพลางก่อน 25%', claim:5.931, deduct:0.012, cash:5.920, note:'ก้อนหลัก หัก OP REFER 0.012'},
-    {name:'IP', claim:1.645, deduct:0, cash:1.645, note:'DRGs 0.289 + จัดสรร 0.300 + 6909/6910 อีก 1.056'},
-    {name:'PP', claim:1.643, deduct:0, cash:1.643, note:'ไปพลางก่อน + งวด 6910'},
-    {name:'สวัสดิการท้องถิ่น', claim:0.458, deduct:0, cash:0.458, note:'ก้อนใหญ่ 20 พ.ย.'},
-    {name:'Central', claim:0.342, deduct:0.043, cash:0.299, note:'ปล่อยชะลอ + ติดมากับ IP'},
-    {name:'ปฐมภูมิ', claim:0.183, deduct:0, cash:0.183, note:'PCC ปี 69 + งวด 6910'},
-    {name:'ฟื้นฟู', claim:0.142, deduct:0, cash:0.142, note:'DDSA 16 พ.ย.'},
-    {name:'แพทย์แผนไทย', claim:0.083, deduct:0.005, cash:0.078, note:'ปล่อยชะลอ DTTM 25 พ.ย. เหลือชะลอ 0.005'},
+    {name:'OP ไปพลางก่อน 25%', claim:6.000, deduct:0.012, cash:5.988, note:'ก้อนหลัก + กำไรสะสมผู้ป่วยนอก 0.068 หัก OP REFER 0.012'},
+    {name:'PP', claim:1.719, deduct:0, cash:1.719, note:'ไปพลางก่อน + 6911_OP_01 + DKTP'},
+    {name:'IP', claim:1.645, deduct:0, cash:1.645, note:'DRGs + จัดสรร + 6909/6910'},
+    {name:'สวัสดิการท้องถิ่น', claim:0.771, deduct:0, cash:0.771, note:'ก้อน 30 พ.ย. อีกหลายงวด'},
+    {name:'Central', claim:0.448, deduct:0.043, cash:0.405, note:'ติดมากับ OP/IP + กรณีเฉพาะ'},
+    {name:'แพทย์แผนไทย', claim:0.288, deduct:0.005, cash:0.283, note:'DTTM 0.167 วันที่ 1 ธ.ค. ชะลอเหลือ 0.005'},
+    {name:'ปฐมภูมิ', claim:0.185, deduct:0, cash:0.185, note:'PCC ปี 69 + งวด OP'},
+    {name:'ฟื้นฟู', claim:0.143, deduct:0, cash:0.143, note:'DDSA'},
     {name:'เอดส์', claim:0.042, deduct:0, cash:0.042, note:'DNAP'},
     {name:'NCD / DM', claim:0.031, deduct:0, cash:0.031, note:'DM Remission + DMOR'}
   ]
@@ -333,8 +333,8 @@ Object.keys(funds).forEach(id=>{
 new Chart(document.getElementById('cYearAll'),{
   type:'bar',
   data:{labels:['2566','2567','2568','2569','2570*'],datasets:[
-    {label:'เงินเข้าทั้งก้อน',data:[54.78,56.80,50.00,52.13,10.44],backgroundColor:'#94A3B8'},
-    {label:'UC ดำเนินงาน / ยอดถึงวันนี้',data:[48.64,49.64,44.36,49.45,10.44],backgroundColor:'#0F6E56'},
+    {label:'เงินเข้าทั้งก้อน',data:[54.78,56.80,50.00,52.13,11.21],backgroundColor:'#94A3B8'},
+    {label:'UC ดำเนินงาน / ยอดถึงวันนี้',data:[48.64,49.64,44.36,49.45,11.21],backgroundColor:'#0F6E56'},
     {label:'งบลงทุน',data:[1.51,5.10,3.87,1.98,0],backgroundColor:'#C05621'}
   ]},
   options:{responsive:true,plugins:{legend:{position:'bottom',labels:{boxWidth:10}}},scales:{y:{beginAtZero:true}}}
