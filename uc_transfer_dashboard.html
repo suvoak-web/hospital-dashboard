@@ -135,13 +135,14 @@ tr.fund-row.on td{background:#dbeafe}
   </div>
   <div id="fundTable" class="card p-4 overflow-x-auto mb-5">
     <h3 class="font-semibold mb-1">รายกองทุน — ตัวเลขทั้งปี (คลิกแถวเพื่อแยกไตรมาส)</h3>
-    <p class="text-xs text-slate-400 mb-3">คอลัมน์เป็นยอดทั้งปี · คลิกแล้วเปิดกราฟทั้งปี + ตารางไตรมาส</p>
+    <p class="text-xs text-slate-400 mb-3">คอลัมน์ 66–69 เป็นยอดทั้งปี · 2570* เป็นยอดถึง 1 ธ.ค. 2569 ยังไม่ครบปี · คลิกแล้วเปิดกราฟ</p>
     <table class="w-full text-sm">
       <thead class="bg-slate-800 text-white">
-        <tr><th class="text-left p-2">กองทุน</th><th class="text-right p-2">ทั้งปี 66</th><th class="text-right p-2">ทั้งปี 67</th><th class="text-right p-2">ทั้งปี 68</th><th class="text-right p-2">ทั้งปี 69*</th><th class="text-right p-2">Δ ทั้งปี</th></tr>
+        <tr><th class="text-left p-2">กองทุน</th><th class="text-right p-2">ทั้งปี 66</th><th class="text-right p-2">ทั้งปี 67</th><th class="text-right p-2">ทั้งปี 68</th><th class="text-right p-2">ทั้งปี 69*</th><th class="text-right p-2">2570* ถึง 1 ธ.ค.</th><th class="text-right p-2">Δ ทั้งปี</th></tr>
       </thead>
       <tbody id="fundBody"></tbody>
     </table>
+    <p class="text-xs text-slate-400 mt-2">2570* ถึง 1 ธ.ค. 2569 ยังไม่ครบปี · สวัสดิการท้องถิ่นปี 70 อีก 0.77 ลบ. ไม่อยู่ในตารางนี้</p>
   </div>
   <div id="detail" class="card p-4 mb-5 hidden">
     <div class="flex justify-between items-start gap-2 mb-3">
@@ -320,6 +321,7 @@ const funds={
 function pct(a,b){ if(!b) return b===0 && a? 'ใหม่':'—'; const v=(a-b)/b; return (v>=0?'+':'')+(v*100).toFixed(1)+'%'; }
 function sum(a){ return a.reduce((x,y)=>x+y,0); }
 const body=document.getElementById('fundBody');
+const y70ByFund={op:5.988,ipc:1.645,pp:1.719,central:0.405,thai:0.283,primary:0.185,rehab:0.143,ncd:0.031,aids:0.042,capex:0};
 Object.keys(funds).forEach(id=>{
   const f=funds[id];
   const tr=document.createElement('tr');
@@ -327,6 +329,7 @@ Object.keys(funds).forEach(id=>{
   tr.dataset.id=id;
   tr.innerHTML='<td class="p-2 font-semibold text-sky-800 underline">'+f.name+'</td>'+
     f.annual.map(v=>'<td class="text-right p-2">'+v.toFixed(2)+'</td>').join('')+
+    '<td class="text-right p-2 bg-sky-50 font-semibold">'+(y70ByFund[id]!=null?y70ByFund[id].toFixed(2):'—')+'</td>'+
     '<td class="text-right p-2">'+pct(f.annual[3],f.annual[2])+'</td>';
   tr.onclick=function(){ openFund(id); };
   body.appendChild(tr);
@@ -361,11 +364,11 @@ function openFund(id){
   document.getElementById('dPlan').textContent=f.plan;
   document.getElementById('dKpis').innerHTML=years.map(function(y,i){
     return '<div class="card p-3 border-t-4" style="border-top-color:'+f.color+'"><div class="text-xs text-slate-500">ทั้งปี '+y+'</div><div class="text-xl font-bold">'+f.annual[i].toFixed(2)+'</div></div>';
-  }).join('');
+  }).join('')+'<div class="card p-3 border-t-4 bg-sky-50" style="border-top-color:#0369A1"><div class="text-xs text-slate-500">2570* ถึง 1 ธ.ค.</div><div class="text-xl font-bold">'+(y70ByFund[id]!=null?y70ByFund[id].toFixed(2):'—')+'</div></div>';
   document.getElementById('qBody').innerHTML=[2566,2567,2568,2569].map(function(y){
     const q=f.q[y];
     return '<tr class="border-t"><td class="p-2">'+y+'</td>'+q.map(function(v){return '<td class="text-right p-2">'+v.toFixed(2)+'</td>';}).join('')+'<td class="text-right p-2 font-semibold">'+sum(q).toFixed(2)+'</td></tr>';
-  }).join('');
+  }).join('')+'<tr class="border-t bg-sky-50"><td class="p-2">2570* ถึง 1 ธ.ค.</td><td class="text-right p-2">'+(y70ByFund[id]!=null?y70ByFund[id].toFixed(2):'—')+'</td><td class="text-right p-2">—</td><td class="text-right p-2">—</td><td class="text-right p-2">—</td><td class="text-right p-2 font-semibold">'+(y70ByFund[id]!=null?y70ByFund[id].toFixed(2):'—')+'</td></tr>';
   if(yChart) yChart.destroy();
   if(qChart) qChart.destroy();
   yChart=new Chart(document.getElementById('cYear'),{
@@ -379,7 +382,8 @@ function openFund(id){
       {label:'2566',data:f.q[2566],backgroundColor:'#94A3B8'},
       {label:'2567',data:f.q[2567],backgroundColor:'#1D6FA4'},
       {label:'2568',data:f.q[2568],backgroundColor:'#C05621'},
-      {label:'2569',data:f.q[2569],backgroundColor:f.color}
+      {label:'2569',data:f.q[2569],backgroundColor:f.color},
+      {label:'2570* ถึง 1 ธ.ค.',data:[y70ByFund[id]||0,null,null,null],backgroundColor:'#0369A1'}
     ]},
     options:{responsive:true,plugins:{legend:{position:'bottom',labels:{boxWidth:10}}},scales:{y:{beginAtZero:true}}}
   });
