@@ -6,7 +6,7 @@
  "report_date": "2026-12-08",
  "report_complete": false,
  "report_last_hour": null,
- "updated": "2026-12-08T09:05+07:00",
+ "updated": "2026-12-08T09:15+07:00",
  "peak_kw": 22.45,
  "realtime": {
   "day_kwh": 12.7,
@@ -17528,5 +17528,35 @@
   "min_15min_kwh": 0.0,
   "zero_intervals": 139,
   "zero_days": 21
- }
+ },
+ "bills": [
+  {
+   "m": "2026-09",
+   "kwh": 42477.99,
+   "ft": 0.1623,
+   "total": 191707.68
+  },
+  {
+   "m": "2026-10",
+   "kwh": 43680.0,
+   "peak_kwh": 19799.62,
+   "offpeak_kwh": 11387.35,
+   "holiday_kwh": 12493.03,
+   "demand_kw": 209.74,
+   "sub_kwh": 2304.0,
+   "ft": 0.1623,
+   "total": 192920.17
+  },
+  {
+   "m": "2026-11",
+   "kwh": 36145.0,
+   "peak_kwh": 17287.73,
+   "offpeak_kwh": 10770.71,
+   "holiday_kwh": 8086.56,
+   "demand_kw": 172.88,
+   "sub_kwh": 1991.0,
+   "ft": 0.1623,
+   "total": 161129.49
+  }
+ ]
 }

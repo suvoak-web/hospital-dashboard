@@ -507,6 +507,13 @@ def main():
         "errors": skipped,
     }
     out["grid"] = build_grid(ami, ami_info, daily, ami_days) if (ami or ami_days) else None
+    # บิลค่าไฟจริงของ รพ. (กรอกเองใน data/solar/reports/bills.json)
+    bf = REPORTS / "bills.json"
+    try:
+        out["bills"] = json.loads(bf.read_text(encoding="utf-8")).get("bills", []) if bf.exists() else []
+    except ValueError as e:
+        out["bills"] = []
+        skipped.append(f"bills.json: อ่านไม่ได้ ({e})")
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     have = [x["m"] for x in monthly if x["pv_kwh"] is not None]
     print(f"wrote {OUT}: {len(dates)} วัน, เดือนที่มีข้อมูล {', '.join(have)}, ล่าสุด {latest}")
