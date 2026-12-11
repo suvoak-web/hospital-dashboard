@@ -61,7 +61,7 @@ def strip_ami_headers(path, rows):
         return any(any(k in str(c).lower() for k in SENSITIVE) for c in r if c is not None)
     if not any(bad(r) for r in rows):
         return rows
-    month = next((str(c).strip() for r in rows[:hi] for c in r if c and re.match(r"month\s*:", str(c).strip().lower())), None)
+    month = next((str(c).strip() for r in rows[:hi] for c in r if c and re.match(r"(month|date)\s*:", str(c).strip().lower())), None)
     tariff = None
     for r in rows[:hi]:
         cells = [str(c).strip() if c is not None else "" for c in r]
@@ -171,7 +171,8 @@ def parse_inverters(rows):
 
 
 def parse_ami(rows):
-    """มิเตอร์ AMI ของการไฟฟ้า (Billing Monthly kWh Report) → {(date, HH:MM): (kwh, is_peak)} ช่วงละ 15 นาที"""
+    """มิเตอร์ AMI ของการไฟฟ้า → {(date, HH:MM): (kwh, is_peak)} ช่วงละ 15 นาที
+    รองรับ Billing Monthly kWh Report (เวลา "dd/mm/yyyy HH.MM") และ Daily kWh Report (เวลา "HH.MM" + "Date : 10 December 2026")"""
     head = " ".join(str(c) for r in rows[:12] for c in r if c)
     i, keys = find_header(rows, ["time", "ratea", "total"], limit=60)
     if i is None:
@@ -186,9 +187,20 @@ def parse_ami(rows):
             if c.startswith("Tariff") and nxt:
                 info["tariff"] = nxt
     c_t, c_a, c_tot = col(keys, "time"), col(keys, "ratea"), col(keys, "total")
+    day = None   # Daily kWh Report: วันที่อยู่หัวรายงาน
+    for r in rows[:i]:
+        for c in r:
+            md = re.match(r"\s*Date\s*:\s*(\d{1,2} \w+ \d{4})", str(c or ""))
+            if md:
+                try:
+                    day = datetime.strptime(md.group(1), "%d %B %Y")
+                except ValueError:
+                    pass
     out = {}
     for r in rows[i + 1:]:
         t = str(r[c_t] or "").strip()
+        if day is not None and re.fullmatch(r"\d{2}[.:]\d{2}", t):
+            t = day.strftime("%d/%m/%Y ") + t
         mt = re.match(r"(\d{2})/(\d{2})/(\d{4}) (\d{2})[.:](\d{2})", t)
         if not mt:
             continue
