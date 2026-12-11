@@ -3,196 +3,203 @@
  "sample": false,
  "plant": "รพ.พระทองคำ",
  "first_date": "2026-01-24",
- "report_date": "2026-12-08",
- "report_complete": false,
- "report_last_hour": null,
- "updated": "2026-12-08T09:05+07:00",
- "peak_kw": 22.45,
+ "report_date": "2026-12-10",
+ "report_complete": true,
+ "report_last_hour": "23:00",
+ "updated": "2026-12-11T10:40+07:00",
+ "peak_kw": 66.0,
  "realtime": {
-  "day_kwh": 12.7,
-  "day_export_kwh": 0.05,
-  "day_use_kwh": 88.48,
-  "month_kwh": 2288.11,
-  "month_days": 8,
-  "total_kwh": 113095.56
+  "day_kwh": 250.88,
+  "day_export_kwh": 116.84,
+  "day_use_kwh": 317.42,
+  "month_kwh": 3124.9,
+  "month_days": 10,
+  "total_kwh": 113927.92
  },
  "summary": {
-  "days": 319,
-  "pv_kwh": 113091.13,
-  "use_kwh": 145469.43,
-  "self_kwh": 76703.81,
-  "export_kwh": 36387.32,
-  "import_kwh": 68765.62,
+  "days": 321,
+  "pv_kwh": 113927.92,
+  "use_kwh": 146768.7,
+  "self_kwh": 77357.48,
+  "export_kwh": 36570.44,
+  "import_kwh": 69411.22,
   "co2_t": 53.72,
-  "pv_peak_kwh": 63275.29,
-  "pv_off_kwh": 49815.84,
-  "pv_peak_share_workday": 0.8415,
-  "pv_meter_kwh": 113091.13,
+  "pv_peak_kwh": 66351.59,
+  "pv_off_kwh": 47576.33,
+  "pv_peak_share_workday": 0.8727,
+  "pv_meter_kwh": 113927.92,
   "inverter_only_days": [],
   "missing_months": []
  },
- "hourly_date": "2026-10-20",
+ "hourly_date": "2026-12-10",
  "hourly": [
   {
    "h": "00:00",
    "pv_kwh": 0.0,
-   "use_kwh": 16.28,
+   "use_kwh": 11.12,
    "grid_kwh": 0.0,
-   "import_kwh": 16.28
+   "import_kwh": 11.12
   },
   {
    "h": "01:00",
    "pv_kwh": null,
-   "use_kwh": 14.56,
+   "use_kwh": 12.93,
    "grid_kwh": 0.0,
-   "import_kwh": 14.56
+   "import_kwh": 12.93
   },
   {
    "h": "02:00",
    "pv_kwh": null,
-   "use_kwh": 11.77,
+   "use_kwh": 11.54,
    "grid_kwh": 0.0,
-   "import_kwh": 11.77
+   "import_kwh": 11.54
   },
   {
    "h": "03:00",
    "pv_kwh": null,
-   "use_kwh": 10.8,
+   "use_kwh": 10.94,
    "grid_kwh": 0.0,
-   "import_kwh": 10.8
+   "import_kwh": 10.94
   },
   {
    "h": "04:00",
    "pv_kwh": null,
-   "use_kwh": 10.3,
+   "use_kwh": 10.63,
    "grid_kwh": 0.0,
-   "import_kwh": 10.3
+   "import_kwh": 10.63
   },
   {
    "h": "05:00",
    "pv_kwh": null,
-   "use_kwh": 10.44,
+   "use_kwh": 10.92,
    "grid_kwh": 0.0,
-   "import_kwh": 10.44
+   "import_kwh": 10.92
   },
   {
    "h": "06:00",
-   "pv_kwh": 3.46,
-   "use_kwh": 11.42,
+   "pv_kwh": 0.18,
+   "use_kwh": 10.19,
    "grid_kwh": 0.0,
-   "import_kwh": 7.96
+   "import_kwh": 10.01
   },
   {
    "h": "07:00",
-   "pv_kwh": 18.81,
-   "use_kwh": 20.3,
-   "grid_kwh": 0.24,
-   "import_kwh": 1.73
+   "pv_kwh": 4.47,
+   "use_kwh": 8.48,
+   "grid_kwh": 0.0,
+   "import_kwh": 4.01
   },
   {
    "h": "08:00",
-   "pv_kwh": 35.42,
-   "use_kwh": 44.3,
-   "grid_kwh": 0.03,
-   "import_kwh": 8.91
+   "pv_kwh": 12.43,
+   "use_kwh": 12.97,
+   "grid_kwh": 0.8,
+   "import_kwh": 1.34
   },
   {
    "h": "09:00",
-   "pv_kwh": 47.99,
-   "use_kwh": 45.21,
-   "grid_kwh": 3.74,
-   "import_kwh": 0.96
+   "pv_kwh": 24.56,
+   "use_kwh": 15.98,
+   "grid_kwh": 8.65,
+   "import_kwh": 0.07
   },
   {
    "h": "10:00",
-   "pv_kwh": 53.66,
-   "use_kwh": 48.3,
-   "grid_kwh": 8.98,
-   "import_kwh": 3.62
+   "pv_kwh": 41.47,
+   "use_kwh": 17.6,
+   "grid_kwh": 23.87,
+   "import_kwh": 0.0
   },
   {
    "h": "11:00",
-   "pv_kwh": 52.53,
-   "use_kwh": 47.77,
-   "grid_kwh": 8.27,
-   "import_kwh": 3.51
+   "pv_kwh": 45.12,
+   "use_kwh": 18.19,
+   "grid_kwh": 26.93,
+   "import_kwh": 0.0
   },
   {
    "h": "12:00",
-   "pv_kwh": 46.6,
-   "use_kwh": 31.95,
-   "grid_kwh": 16.84,
-   "import_kwh": 2.19
+   "pv_kwh": 40.9,
+   "use_kwh": 18.23,
+   "grid_kwh": 22.68,
+   "import_kwh": 0.01
   },
   {
    "h": "13:00",
-   "pv_kwh": 43.92,
-   "use_kwh": 45.49,
-   "grid_kwh": 9.17,
-   "import_kwh": 10.74
+   "pv_kwh": 30.12,
+   "use_kwh": 15.87,
+   "grid_kwh": 14.54,
+   "import_kwh": 0.29
   },
   {
    "h": "14:00",
-   "pv_kwh": 42.56,
-   "use_kwh": 47.9,
-   "grid_kwh": 1.61,
-   "import_kwh": 6.95
+   "pv_kwh": 27.92,
+   "use_kwh": 14.34,
+   "grid_kwh": 13.63,
+   "import_kwh": 0.05
   },
   {
    "h": "15:00",
-   "pv_kwh": 31.64,
-   "use_kwh": 42.11,
-   "grid_kwh": 0.0,
-   "import_kwh": 10.47
+   "pv_kwh": 17.48,
+   "use_kwh": 14.19,
+   "grid_kwh": 5.74,
+   "import_kwh": 2.45
   },
   {
    "h": "16:00",
-   "pv_kwh": 11.71,
-   "use_kwh": 25.25,
+   "pv_kwh": 4.95,
+   "use_kwh": 12.9,
    "grid_kwh": 0.0,
-   "import_kwh": 13.54
+   "import_kwh": 7.95
   },
   {
    "h": "17:00",
-   "pv_kwh": 1.18,
-   "use_kwh": 18.86,
+   "pv_kwh": 1.28,
+   "use_kwh": 12.29,
    "grid_kwh": 0.0,
-   "import_kwh": 17.68
+   "import_kwh": 11.01
   },
   {
    "h": "18:00",
    "pv_kwh": null,
-   "use_kwh": 18.11,
+   "use_kwh": 12.59,
    "grid_kwh": 0.0,
-   "import_kwh": 18.11
+   "import_kwh": 12.59
   },
   {
    "h": "19:00",
    "pv_kwh": null,
-   "use_kwh": 17.46,
+   "use_kwh": 12.7,
    "grid_kwh": 0.0,
-   "import_kwh": 17.46
+   "import_kwh": 12.7
   },
   {
    "h": "20:00",
    "pv_kwh": null,
-   "use_kwh": 18.07,
+   "use_kwh": 15.03,
    "grid_kwh": 0.0,
-   "import_kwh": 18.07
+   "import_kwh": 15.03
   },
   {
    "h": "21:00",
    "pv_kwh": null,
-   "use_kwh": 16.21,
+   "use_kwh": 14.66,
    "grid_kwh": 0.0,
-   "import_kwh": 16.21
+   "import_kwh": 14.66
   },
   {
    "h": "22:00",
    "pv_kwh": null,
-   "use_kwh": 15.4,
+   "use_kwh": 13.09,
    "grid_kwh": 0.0,
-   "import_kwh": 15.4
+   "import_kwh": 13.09
+  },
+  {
+   "h": "23:00",
+   "pv_kwh": null,
+   "use_kwh": 10.04,
+   "grid_kwh": 0.0,
+   "import_kwh": 10.04
   }
  ],
  "daily": [
@@ -235,8 +242,8 @@
    "self_kwh": 157.17,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 242.14,
-   "pv_off_kwh": 45.61
+   "pv_peak_kwh": 251.12,
+   "pv_off_kwh": 36.63
   },
   {
    "d": "2026-01-27",
@@ -249,8 +256,8 @@
    "self_kwh": 160.85,
    "peak_kw": 61.37,
    "workday": true,
-   "pv_peak_kwh": 278.44,
-   "pv_off_kwh": 52.45
+   "pv_peak_kwh": 288.77,
+   "pv_off_kwh": 42.12
   },
   {
    "d": "2026-01-28",
@@ -263,8 +270,8 @@
    "self_kwh": 165.6,
    "peak_kw": 64.44,
    "workday": true,
-   "pv_peak_kwh": 334.24,
-   "pv_off_kwh": 62.95
+   "pv_peak_kwh": 346.63,
+   "pv_off_kwh": 50.56
   },
   {
    "d": "2026-01-29",
@@ -277,8 +284,8 @@
    "self_kwh": 161.98,
    "peak_kw": 60.43,
    "workday": true,
-   "pv_peak_kwh": 339.06,
-   "pv_off_kwh": 63.86
+   "pv_peak_kwh": 351.63,
+   "pv_off_kwh": 51.29
   },
   {
    "d": "2026-01-30",
@@ -291,8 +298,8 @@
    "self_kwh": 166.77,
    "peak_kw": 58.93,
    "workday": true,
-   "pv_peak_kwh": 319.72,
-   "pv_off_kwh": 60.22
+   "pv_peak_kwh": 331.57,
+   "pv_off_kwh": 48.37
   },
   {
    "d": "2026-01-31",
@@ -333,8 +340,8 @@
    "self_kwh": 163.33,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 317.78,
-   "pv_off_kwh": 59.86
+   "pv_peak_kwh": 329.57,
+   "pv_off_kwh": 48.07
   },
   {
    "d": "2026-02-03",
@@ -347,8 +354,8 @@
    "self_kwh": 178.34,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 298.82,
-   "pv_off_kwh": 56.28
+   "pv_peak_kwh": 309.9,
+   "pv_off_kwh": 45.2
   },
   {
    "d": "2026-02-04",
@@ -361,8 +368,8 @@
    "self_kwh": 169.87,
    "peak_kw": 62.37,
    "workday": true,
-   "pv_peak_kwh": 301.6,
-   "pv_off_kwh": 56.81
+   "pv_peak_kwh": 312.78,
+   "pv_off_kwh": 45.63
   },
   {
    "d": "2026-02-05",
@@ -375,8 +382,8 @@
    "self_kwh": 184.45,
    "peak_kw": 64.32,
    "workday": true,
-   "pv_peak_kwh": 294.58,
-   "pv_off_kwh": 55.48
+   "pv_peak_kwh": 305.5,
+   "pv_off_kwh": 44.56
   },
   {
    "d": "2026-02-06",
@@ -389,8 +396,8 @@
    "self_kwh": 201.83,
    "peak_kw": 65.02,
    "workday": true,
-   "pv_peak_kwh": 335.74,
-   "pv_off_kwh": 63.24
+   "pv_peak_kwh": 348.19,
+   "pv_off_kwh": 50.79
   },
   {
    "d": "2026-02-07",
@@ -431,8 +438,8 @@
    "self_kwh": 200.77,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 322.13,
-   "pv_off_kwh": 60.67
+   "pv_peak_kwh": 334.07,
+   "pv_off_kwh": 48.73
   },
   {
    "d": "2026-02-10",
@@ -445,8 +452,8 @@
    "self_kwh": 206.74,
    "peak_kw": 60.14,
    "workday": true,
-   "pv_peak_kwh": 343.32,
-   "pv_off_kwh": 64.66
+   "pv_peak_kwh": 356.04,
+   "pv_off_kwh": 51.94
   },
   {
    "d": "2026-02-11",
@@ -459,8 +466,8 @@
    "self_kwh": 214.42,
    "peak_kw": 60.59,
    "workday": true,
-   "pv_peak_kwh": 340.77,
-   "pv_off_kwh": 64.19
+   "pv_peak_kwh": 353.41,
+   "pv_off_kwh": 51.55
   },
   {
    "d": "2026-02-12",
@@ -473,8 +480,8 @@
    "self_kwh": 270.09,
    "peak_kw": 59.87,
    "workday": true,
-   "pv_peak_kwh": 338.27,
-   "pv_off_kwh": 63.72
+   "pv_peak_kwh": 350.82,
+   "pv_off_kwh": 51.17
   },
   {
    "d": "2026-02-13",
@@ -487,8 +494,8 @@
    "self_kwh": 197.41,
    "peak_kw": 58.64,
    "workday": true,
-   "pv_peak_kwh": 315.12,
-   "pv_off_kwh": 59.36
+   "pv_peak_kwh": 326.81,
+   "pv_off_kwh": 47.67
   },
   {
    "d": "2026-02-14",
@@ -529,8 +536,8 @@
    "self_kwh": 222.39,
    "peak_kw": 57.4,
    "workday": true,
-   "pv_peak_kwh": 320.15,
-   "pv_off_kwh": 60.3
+   "pv_peak_kwh": 332.02,
+   "pv_off_kwh": 48.43
   },
   {
    "d": "2026-02-17",
@@ -543,8 +550,8 @@
    "self_kwh": 226.88,
    "peak_kw": 57.35,
    "workday": true,
-   "pv_peak_kwh": 312.56,
-   "pv_off_kwh": 58.87
+   "pv_peak_kwh": 324.15,
+   "pv_off_kwh": 47.28
   },
   {
    "d": "2026-02-18",
@@ -557,8 +564,8 @@
    "self_kwh": 225.69,
    "peak_kw": 65.6,
    "workday": true,
-   "pv_peak_kwh": 299.73,
-   "pv_off_kwh": 56.46
+   "pv_peak_kwh": 310.85,
+   "pv_off_kwh": 45.34
   },
   {
    "d": "2026-02-19",
@@ -571,8 +578,8 @@
    "self_kwh": 232.63,
    "peak_kw": 62.05,
    "workday": true,
-   "pv_peak_kwh": 336.54,
-   "pv_off_kwh": 63.39
+   "pv_peak_kwh": 349.02,
+   "pv_off_kwh": 50.91
   },
   {
    "d": "2026-02-20",
@@ -585,8 +592,8 @@
    "self_kwh": 228.97,
    "peak_kw": 61.66,
    "workday": true,
-   "pv_peak_kwh": 346.38,
-   "pv_off_kwh": 65.24
+   "pv_peak_kwh": 359.22,
+   "pv_off_kwh": 52.4
   },
   {
    "d": "2026-02-21",
@@ -627,8 +634,8 @@
    "self_kwh": 256.09,
    "peak_kw": 60.47,
    "workday": true,
-   "pv_peak_kwh": 283.11,
-   "pv_off_kwh": 53.32
+   "pv_peak_kwh": 293.6,
+   "pv_off_kwh": 42.83
   },
   {
    "d": "2026-02-24",
@@ -641,8 +648,8 @@
    "self_kwh": 251.55,
    "peak_kw": 65.25,
    "workday": true,
-   "pv_peak_kwh": 251.01,
-   "pv_off_kwh": 47.28
+   "pv_peak_kwh": 260.32,
+   "pv_off_kwh": 37.97
   },
   {
    "d": "2026-02-25",
@@ -655,8 +662,8 @@
    "self_kwh": 224.5,
    "peak_kw": 64.39,
    "workday": true,
-   "pv_peak_kwh": 289.42,
-   "pv_off_kwh": 54.51
+   "pv_peak_kwh": 300.15,
+   "pv_off_kwh": 43.78
   },
   {
    "d": "2026-02-26",
@@ -669,8 +676,8 @@
    "self_kwh": 222.98,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 267.14,
-   "pv_off_kwh": 50.32
+   "pv_peak_kwh": 277.05,
+   "pv_off_kwh": 40.41
   },
   {
    "d": "2026-02-27",
@@ -683,8 +690,8 @@
    "self_kwh": 214.49,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 297.98,
-   "pv_off_kwh": 56.12
+   "pv_peak_kwh": 309.02,
+   "pv_off_kwh": 45.08
   },
   {
    "d": "2026-02-28",
@@ -725,8 +732,8 @@
    "self_kwh": 273.68,
    "peak_kw": 65.99,
    "workday": true,
-   "pv_peak_kwh": 351.41,
-   "pv_off_kwh": 66.19
+   "pv_peak_kwh": 364.44,
+   "pv_off_kwh": 53.16
   },
   {
    "d": "2026-03-03",
@@ -753,8 +760,8 @@
    "self_kwh": 274.53,
    "peak_kw": 61.24,
    "workday": true,
-   "pv_peak_kwh": 348.98,
-   "pv_off_kwh": 65.73
+   "pv_peak_kwh": 361.92,
+   "pv_off_kwh": 52.79
   },
   {
    "d": "2026-03-05",
@@ -767,8 +774,8 @@
    "self_kwh": 265.67,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 321.84,
-   "pv_off_kwh": 60.62
+   "pv_peak_kwh": 333.77,
+   "pv_off_kwh": 48.69
   },
   {
    "d": "2026-03-06",
@@ -781,8 +788,8 @@
    "self_kwh": 230.51,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 306.46,
-   "pv_off_kwh": 57.72
+   "pv_peak_kwh": 317.82,
+   "pv_off_kwh": 46.36
   },
   {
    "d": "2026-03-07",
@@ -823,8 +830,8 @@
    "self_kwh": 259.03,
    "peak_kw": 62.96,
    "workday": true,
-   "pv_peak_kwh": 367.42,
-   "pv_off_kwh": 69.21
+   "pv_peak_kwh": 381.05,
+   "pv_off_kwh": 55.58
   },
   {
    "d": "2026-03-10",
@@ -837,8 +844,8 @@
    "self_kwh": 232.4,
    "peak_kw": 65.69,
    "workday": true,
-   "pv_peak_kwh": 376.47,
-   "pv_off_kwh": 70.91
+   "pv_peak_kwh": 390.43,
+   "pv_off_kwh": 56.95
   },
   {
    "d": "2026-03-11",
@@ -851,8 +858,8 @@
    "self_kwh": 211.91,
    "peak_kw": 64.51,
    "workday": true,
-   "pv_peak_kwh": 369.73,
-   "pv_off_kwh": 69.64
+   "pv_peak_kwh": 383.44,
+   "pv_off_kwh": 55.93
   },
   {
    "d": "2026-03-12",
@@ -865,8 +872,8 @@
    "self_kwh": 219.31,
    "peak_kw": 61.83,
    "workday": true,
-   "pv_peak_kwh": 353.71,
-   "pv_off_kwh": 66.62
+   "pv_peak_kwh": 366.82,
+   "pv_off_kwh": 53.51
   },
   {
    "d": "2026-03-13",
@@ -879,8 +886,8 @@
    "self_kwh": 195.96,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 331.7,
-   "pv_off_kwh": 62.48
+   "pv_peak_kwh": 344.0,
+   "pv_off_kwh": 50.18
   },
   {
    "d": "2026-03-14",
@@ -921,8 +928,8 @@
    "self_kwh": 261.83,
    "peak_kw": 63.94,
    "workday": true,
-   "pv_peak_kwh": 373.74,
-   "pv_off_kwh": 70.4
+   "pv_peak_kwh": 387.6,
+   "pv_off_kwh": 56.54
   },
   {
    "d": "2026-03-17",
@@ -935,8 +942,8 @@
    "self_kwh": 222.94,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 323.04,
-   "pv_off_kwh": 60.84
+   "pv_peak_kwh": 335.01,
+   "pv_off_kwh": 48.87
   },
   {
    "d": "2026-03-18",
@@ -949,8 +956,8 @@
    "self_kwh": 234.51,
    "peak_kw": 65.98,
    "workday": true,
-   "pv_peak_kwh": 297.24,
-   "pv_off_kwh": 55.99
+   "pv_peak_kwh": 308.26,
+   "pv_off_kwh": 44.97
   },
   {
    "d": "2026-03-19",
@@ -963,8 +970,8 @@
    "self_kwh": 214.8,
    "peak_kw": 65.99,
    "workday": true,
-   "pv_peak_kwh": 274.22,
-   "pv_off_kwh": 51.65
+   "pv_peak_kwh": 284.39,
+   "pv_off_kwh": 41.48
   },
   {
    "d": "2026-03-20",
@@ -977,8 +984,8 @@
    "self_kwh": 245.96,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 318.95,
-   "pv_off_kwh": 60.08
+   "pv_peak_kwh": 330.78,
+   "pv_off_kwh": 48.25
   },
   {
    "d": "2026-03-21",
@@ -1019,8 +1026,8 @@
    "self_kwh": 230.69,
    "peak_kw": 65.96,
    "workday": true,
-   "pv_peak_kwh": 286.29,
-   "pv_off_kwh": 53.92
+   "pv_peak_kwh": 296.9,
+   "pv_off_kwh": 43.31
   },
   {
    "d": "2026-03-24",
@@ -1033,8 +1040,8 @@
    "self_kwh": 240.95,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 319.25,
-   "pv_off_kwh": 60.13
+   "pv_peak_kwh": 331.08,
+   "pv_off_kwh": 48.3
   },
   {
    "d": "2026-03-25",
@@ -1047,8 +1054,8 @@
    "self_kwh": 227.89,
    "peak_kw": 65.89,
    "workday": true,
-   "pv_peak_kwh": 330.33,
-   "pv_off_kwh": 62.22
+   "pv_peak_kwh": 342.58,
+   "pv_off_kwh": 49.97
   },
   {
    "d": "2026-03-26",
@@ -1061,8 +1068,8 @@
    "self_kwh": 300.44,
    "peak_kw": 64.88,
    "workday": true,
-   "pv_peak_kwh": 353.71,
-   "pv_off_kwh": 66.62
+   "pv_peak_kwh": 366.82,
+   "pv_off_kwh": 53.51
   },
   {
    "d": "2026-03-27",
@@ -1075,8 +1082,8 @@
    "self_kwh": 291.94,
    "peak_kw": 65.02,
    "workday": true,
-   "pv_peak_kwh": 344.99,
-   "pv_off_kwh": 64.98
+   "pv_peak_kwh": 357.78,
+   "pv_off_kwh": 52.19
   },
   {
    "d": "2026-03-28",
@@ -1117,8 +1124,8 @@
    "self_kwh": 318.69,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 364.01,
-   "pv_off_kwh": 68.56
+   "pv_peak_kwh": 377.5,
+   "pv_off_kwh": 55.07
   },
   {
    "d": "2026-03-31",
@@ -1131,8 +1138,8 @@
    "self_kwh": 328.66,
    "peak_kw": 63.73,
    "workday": true,
-   "pv_peak_kwh": 367.37,
-   "pv_off_kwh": 69.19
+   "pv_peak_kwh": 380.99,
+   "pv_off_kwh": 55.57
   },
   {
    "d": "2026-04-01",
@@ -1145,8 +1152,8 @@
    "self_kwh": 324.8,
    "peak_kw": 62.62,
    "workday": true,
-   "pv_peak_kwh": 375.4,
-   "pv_off_kwh": 70.71
+   "pv_peak_kwh": 389.32,
+   "pv_off_kwh": 56.79
   },
   {
    "d": "2026-04-02",
@@ -1159,8 +1166,8 @@
    "self_kwh": 325.34,
    "peak_kw": 65.95,
    "workday": true,
-   "pv_peak_kwh": 338.48,
-   "pv_off_kwh": 63.75
+   "pv_peak_kwh": 351.03,
+   "pv_off_kwh": 51.2
   },
   {
    "d": "2026-04-03",
@@ -1173,8 +1180,8 @@
    "self_kwh": 331.2,
    "peak_kw": 62.04,
    "workday": true,
-   "pv_peak_kwh": 359.08,
-   "pv_off_kwh": 67.64
+   "pv_peak_kwh": 372.4,
+   "pv_off_kwh": 54.32
   },
   {
    "d": "2026-04-04",
@@ -1229,8 +1236,8 @@
    "self_kwh": 335.01,
    "peak_kw": 65.91,
    "workday": true,
-   "pv_peak_kwh": 346.63,
-   "pv_off_kwh": 65.29
+   "pv_peak_kwh": 359.48,
+   "pv_off_kwh": 52.44
   },
   {
    "d": "2026-04-08",
@@ -1243,8 +1250,8 @@
    "self_kwh": 329.19,
    "peak_kw": 65.16,
    "workday": true,
-   "pv_peak_kwh": 340.36,
-   "pv_off_kwh": 64.11
+   "pv_peak_kwh": 352.98,
+   "pv_off_kwh": 51.49
   },
   {
    "d": "2026-04-09",
@@ -1257,8 +1264,8 @@
    "self_kwh": 359.33,
    "peak_kw": 64.21,
    "workday": true,
-   "pv_peak_kwh": 377.93,
-   "pv_off_kwh": 71.19
+   "pv_peak_kwh": 391.95,
+   "pv_off_kwh": 57.17
   },
   {
    "d": "2026-04-10",
@@ -1271,8 +1278,8 @@
    "self_kwh": 321.42,
    "peak_kw": 60.97,
    "workday": true,
-   "pv_peak_kwh": 362.47,
-   "pv_off_kwh": 68.27
+   "pv_peak_kwh": 375.91,
+   "pv_off_kwh": 54.83
   },
   {
    "d": "2026-04-11",
@@ -1355,8 +1362,8 @@
    "self_kwh": 352.56,
    "peak_kw": 60.81,
    "workday": true,
-   "pv_peak_kwh": 346.39,
-   "pv_off_kwh": 65.24
+   "pv_peak_kwh": 359.23,
+   "pv_off_kwh": 52.4
   },
   {
    "d": "2026-04-17",
@@ -1369,8 +1376,8 @@
    "self_kwh": 267.71,
    "peak_kw": 65.95,
    "workday": true,
-   "pv_peak_kwh": 267.24,
-   "pv_off_kwh": 50.33
+   "pv_peak_kwh": 277.14,
+   "pv_off_kwh": 40.43
   },
   {
    "d": "2026-04-18",
@@ -1411,8 +1418,8 @@
    "self_kwh": 307.01,
    "peak_kw": 53.99,
    "workday": true,
-   "pv_peak_kwh": 275.69,
-   "pv_off_kwh": 51.93
+   "pv_peak_kwh": 285.91,
+   "pv_off_kwh": 41.71
   },
   {
    "d": "2026-04-21",
@@ -1425,8 +1432,8 @@
    "self_kwh": 318.28,
    "peak_kw": 59.77,
    "workday": true,
-   "pv_peak_kwh": 346.08,
-   "pv_off_kwh": 65.18
+   "pv_peak_kwh": 358.91,
+   "pv_off_kwh": 52.35
   },
   {
    "d": "2026-04-22",
@@ -1439,8 +1446,8 @@
    "self_kwh": 323.81,
    "peak_kw": 60.12,
    "workday": true,
-   "pv_peak_kwh": 328.96,
-   "pv_off_kwh": 61.96
+   "pv_peak_kwh": 341.16,
+   "pv_off_kwh": 49.76
   },
   {
    "d": "2026-04-23",
@@ -1453,8 +1460,8 @@
    "self_kwh": 319.67,
    "peak_kw": 62.53,
    "workday": true,
-   "pv_peak_kwh": 318.32,
-   "pv_off_kwh": 59.96
+   "pv_peak_kwh": 330.12,
+   "pv_off_kwh": 48.16
   },
   {
    "d": "2026-04-24",
@@ -1467,8 +1474,8 @@
    "self_kwh": 288.42,
    "peak_kw": 65.99,
    "workday": true,
-   "pv_peak_kwh": 287.94,
-   "pv_off_kwh": 54.24
+   "pv_peak_kwh": 298.62,
+   "pv_off_kwh": 43.56
   },
   {
    "d": "2026-04-25",
@@ -1509,8 +1516,8 @@
    "self_kwh": 300.46,
    "peak_kw": 64.52,
    "workday": true,
-   "pv_peak_kwh": 334.2,
-   "pv_off_kwh": 62.95
+   "pv_peak_kwh": 346.59,
+   "pv_off_kwh": 50.56
   },
   {
    "d": "2026-04-28",
@@ -1523,8 +1530,8 @@
    "self_kwh": 310.6,
    "peak_kw": 65.85,
    "workday": true,
-   "pv_peak_kwh": 366.23,
-   "pv_off_kwh": 68.98
+   "pv_peak_kwh": 379.81,
+   "pv_off_kwh": 55.4
   },
   {
    "d": "2026-04-29",
@@ -1537,8 +1544,8 @@
    "self_kwh": 299.46,
    "peak_kw": 63.61,
    "workday": true,
-   "pv_peak_kwh": 320.53,
-   "pv_off_kwh": 60.37
+   "pv_peak_kwh": 332.41,
+   "pv_off_kwh": 48.49
   },
   {
    "d": "2026-04-30",
@@ -1551,8 +1558,8 @@
    "self_kwh": 320.79,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 344.96,
-   "pv_off_kwh": 64.98
+   "pv_peak_kwh": 357.75,
+   "pv_off_kwh": 52.19
   },
   {
    "d": "2026-05-01",
@@ -1621,8 +1628,8 @@
    "self_kwh": 301.5,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 274.18,
-   "pv_off_kwh": 51.64
+   "pv_peak_kwh": 284.34,
+   "pv_off_kwh": 41.48
   },
   {
    "d": "2026-05-06",
@@ -1635,8 +1642,8 @@
    "self_kwh": 329.76,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 338.49,
-   "pv_off_kwh": 63.76
+   "pv_peak_kwh": 351.04,
+   "pv_off_kwh": 51.21
   },
   {
    "d": "2026-05-07",
@@ -1649,8 +1656,8 @@
    "self_kwh": 343.89,
    "peak_kw": 65.99,
    "workday": true,
-   "pv_peak_kwh": 361.47,
-   "pv_off_kwh": 68.08
+   "pv_peak_kwh": 374.87,
+   "pv_off_kwh": 54.68
   },
   {
    "d": "2026-05-08",
@@ -1663,8 +1670,8 @@
    "self_kwh": 315.74,
    "peak_kw": 65.01,
    "workday": true,
-   "pv_peak_kwh": 309.82,
-   "pv_off_kwh": 58.35
+   "pv_peak_kwh": 321.3,
+   "pv_off_kwh": 46.87
   },
   {
    "d": "2026-05-09",
@@ -1705,8 +1712,8 @@
    "self_kwh": 351.05,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 339.52,
-   "pv_off_kwh": 63.95
+   "pv_peak_kwh": 352.11,
+   "pv_off_kwh": 51.36
   },
   {
    "d": "2026-05-12",
@@ -1719,8 +1726,8 @@
    "self_kwh": 285.5,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 270.38,
-   "pv_off_kwh": 50.93
+   "pv_peak_kwh": 280.41,
+   "pv_off_kwh": 40.9
   },
   {
    "d": "2026-05-13",
@@ -1733,8 +1740,8 @@
    "self_kwh": 195.59,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 302.9,
-   "pv_off_kwh": 57.05
+   "pv_peak_kwh": 314.13,
+   "pv_off_kwh": 45.82
   },
   {
    "d": "2026-05-14",
@@ -1747,8 +1754,8 @@
    "self_kwh": 290.7,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 285.77,
-   "pv_off_kwh": 53.83
+   "pv_peak_kwh": 296.37,
+   "pv_off_kwh": 43.23
   },
   {
    "d": "2026-05-15",
@@ -1761,8 +1768,8 @@
    "self_kwh": 282.56,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 293.79,
-   "pv_off_kwh": 55.34
+   "pv_peak_kwh": 304.69,
+   "pv_off_kwh": 44.44
   },
   {
    "d": "2026-05-16",
@@ -1803,8 +1810,8 @@
    "self_kwh": 287.47,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 286.59,
-   "pv_off_kwh": 53.98
+   "pv_peak_kwh": 297.22,
+   "pv_off_kwh": 43.35
   },
   {
    "d": "2026-05-19",
@@ -1817,8 +1824,8 @@
    "self_kwh": 232.27,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 217.35,
-   "pv_off_kwh": 40.94
+   "pv_peak_kwh": 225.41,
+   "pv_off_kwh": 32.88
   },
   {
    "d": "2026-05-20",
@@ -1831,8 +1838,8 @@
    "self_kwh": 183.38,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 181.9,
-   "pv_off_kwh": 34.26
+   "pv_peak_kwh": 188.64,
+   "pv_off_kwh": 27.52
   },
   {
    "d": "2026-05-21",
@@ -1845,8 +1852,8 @@
    "self_kwh": 295.76,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 339.79,
-   "pv_off_kwh": 64.0
+   "pv_peak_kwh": 352.39,
+   "pv_off_kwh": 51.4
   },
   {
    "d": "2026-05-22",
@@ -1859,8 +1866,8 @@
    "self_kwh": 281.81,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 296.7,
-   "pv_off_kwh": 55.89
+   "pv_peak_kwh": 307.71,
+   "pv_off_kwh": 44.88
   },
   {
    "d": "2026-05-23",
@@ -1901,8 +1908,8 @@
    "self_kwh": 391.99,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 389.68,
-   "pv_off_kwh": 73.4
+   "pv_peak_kwh": 404.13,
+   "pv_off_kwh": 58.95
   },
   {
    "d": "2026-05-26",
@@ -1915,8 +1922,8 @@
    "self_kwh": 370.18,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 375.32,
-   "pv_off_kwh": 70.69
+   "pv_peak_kwh": 389.23,
+   "pv_off_kwh": 56.78
   },
   {
    "d": "2026-05-27",
@@ -1929,8 +1936,8 @@
    "self_kwh": 380.5,
    "peak_kw": 65.99,
    "workday": true,
-   "pv_peak_kwh": 400.59,
-   "pv_off_kwh": 75.45
+   "pv_peak_kwh": 415.44,
+   "pv_off_kwh": 60.6
   },
   {
    "d": "2026-05-28",
@@ -1943,8 +1950,8 @@
    "self_kwh": 355.17,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 378.86,
-   "pv_off_kwh": 71.36
+   "pv_peak_kwh": 392.91,
+   "pv_off_kwh": 57.31
   },
   {
    "d": "2026-05-29",
@@ -1957,8 +1964,8 @@
    "self_kwh": 294.39,
    "peak_kw": 65.74,
    "workday": true,
-   "pv_peak_kwh": 297.82,
-   "pv_off_kwh": 56.09
+   "pv_peak_kwh": 308.86,
+   "pv_off_kwh": 45.05
   },
   {
    "d": "2026-05-30",
@@ -1999,8 +2006,8 @@
    "self_kwh": 238.97,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 385.19,
-   "pv_off_kwh": 72.55
+   "pv_peak_kwh": 399.47,
+   "pv_off_kwh": 58.27
   },
   {
    "d": "2026-06-02",
@@ -2013,8 +2020,8 @@
    "self_kwh": 348.78,
    "peak_kw": 65.99,
    "workday": true,
-   "pv_peak_kwh": 366.29,
-   "pv_off_kwh": 68.99
+   "pv_peak_kwh": 379.87,
+   "pv_off_kwh": 55.41
   },
   {
    "d": "2026-06-03",
@@ -2041,8 +2048,8 @@
    "self_kwh": 307.4,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 288.95,
-   "pv_off_kwh": 54.42
+   "pv_peak_kwh": 299.66,
+   "pv_off_kwh": 43.71
   },
   {
    "d": "2026-06-05",
@@ -2055,8 +2062,8 @@
    "self_kwh": 223.29,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 207.56,
-   "pv_off_kwh": 39.1
+   "pv_peak_kwh": 215.26,
+   "pv_off_kwh": 31.4
   },
   {
    "d": "2026-06-06",
@@ -2097,8 +2104,8 @@
    "self_kwh": 305.23,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 285.06,
-   "pv_off_kwh": 53.69
+   "pv_peak_kwh": 295.63,
+   "pv_off_kwh": 43.12
   },
   {
    "d": "2026-06-09",
@@ -2111,8 +2118,8 @@
    "self_kwh": 321.42,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 321.15,
-   "pv_off_kwh": 60.49
+   "pv_peak_kwh": 333.06,
+   "pv_off_kwh": 48.58
   },
   {
    "d": "2026-06-10",
@@ -2125,8 +2132,8 @@
    "self_kwh": 227.91,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 217.25,
-   "pv_off_kwh": 40.92
+   "pv_peak_kwh": 225.3,
+   "pv_off_kwh": 32.87
   },
   {
    "d": "2026-06-11",
@@ -2139,8 +2146,8 @@
    "self_kwh": 310.29,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 303.2,
-   "pv_off_kwh": 57.11
+   "pv_peak_kwh": 314.44,
+   "pv_off_kwh": 45.87
   },
   {
    "d": "2026-06-12",
@@ -2153,8 +2160,8 @@
    "self_kwh": 328.0,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 299.11,
-   "pv_off_kwh": 56.34
+   "pv_peak_kwh": 310.2,
+   "pv_off_kwh": 45.25
   },
   {
    "d": "2026-06-13",
@@ -2195,8 +2202,8 @@
    "self_kwh": 341.99,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 358.55,
-   "pv_off_kwh": 67.54
+   "pv_peak_kwh": 371.85,
+   "pv_off_kwh": 54.24
   },
   {
    "d": "2026-06-16",
@@ -2209,8 +2216,8 @@
    "self_kwh": 323.7,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 350.13,
-   "pv_off_kwh": 65.95
+   "pv_peak_kwh": 363.11,
+   "pv_off_kwh": 52.97
   },
   {
    "d": "2026-06-17",
@@ -2223,8 +2230,8 @@
    "self_kwh": 338.57,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 376.16,
-   "pv_off_kwh": 70.85
+   "pv_peak_kwh": 390.11,
+   "pv_off_kwh": 56.9
   },
   {
    "d": "2026-06-18",
@@ -2237,8 +2244,8 @@
    "self_kwh": 299.06,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 304.63,
-   "pv_off_kwh": 57.38
+   "pv_peak_kwh": 315.93,
+   "pv_off_kwh": 46.08
   },
   {
    "d": "2026-06-19",
@@ -2251,8 +2258,8 @@
    "self_kwh": 272.01,
    "peak_kw": 58.59,
    "workday": true,
-   "pv_peak_kwh": 247.8,
-   "pv_off_kwh": 46.67
+   "pv_peak_kwh": 256.98,
+   "pv_off_kwh": 37.49
   },
   {
    "d": "2026-06-20",
@@ -2293,8 +2300,8 @@
    "self_kwh": 336.01,
    "peak_kw": 63.09,
    "workday": true,
-   "pv_peak_kwh": 378.92,
-   "pv_off_kwh": 71.37
+   "pv_peak_kwh": 392.97,
+   "pv_off_kwh": 57.32
   },
   {
    "d": "2026-06-23",
@@ -2307,8 +2314,8 @@
    "self_kwh": 344.73,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 385.64,
-   "pv_off_kwh": 72.64
+   "pv_peak_kwh": 399.94,
+   "pv_off_kwh": 58.34
   },
   {
    "d": "2026-06-24",
@@ -2321,8 +2328,8 @@
    "self_kwh": 343.09,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 363.61,
-   "pv_off_kwh": 68.49
+   "pv_peak_kwh": 377.09,
+   "pv_off_kwh": 55.01
   },
   {
    "d": "2026-06-25",
@@ -2335,8 +2342,8 @@
    "self_kwh": 363.8,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 401.63,
-   "pv_off_kwh": 75.65
+   "pv_peak_kwh": 416.52,
+   "pv_off_kwh": 60.76
   },
   {
    "d": "2026-06-26",
@@ -2349,8 +2356,8 @@
    "self_kwh": 410.98,
    "peak_kw": 65.44,
    "workday": true,
-   "pv_peak_kwh": 390.41,
-   "pv_off_kwh": 73.53
+   "pv_peak_kwh": 404.88,
+   "pv_off_kwh": 59.06
   },
   {
    "d": "2026-06-27",
@@ -2391,8 +2398,8 @@
    "self_kwh": 335.01,
    "peak_kw": 56.76,
    "workday": true,
-   "pv_peak_kwh": 291.59,
-   "pv_off_kwh": 54.92
+   "pv_peak_kwh": 302.4,
+   "pv_off_kwh": 44.11
   },
   {
    "d": "2026-06-30",
@@ -2405,8 +2412,8 @@
    "self_kwh": 297.66,
    "peak_kw": 60.7,
    "workday": true,
-   "pv_peak_kwh": 257.26,
-   "pv_off_kwh": 48.46
+   "pv_peak_kwh": 266.8,
+   "pv_off_kwh": 38.92
   },
   {
    "d": "2026-07-01",
@@ -2419,8 +2426,8 @@
    "self_kwh": 291.25,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 270.5,
-   "pv_off_kwh": 50.95
+   "pv_peak_kwh": 280.53,
+   "pv_off_kwh": 40.92
   },
   {
    "d": "2026-07-02",
@@ -2433,8 +2440,8 @@
    "self_kwh": 313.42,
    "peak_kw": 65.99,
    "workday": true,
-   "pv_peak_kwh": 284.4,
-   "pv_off_kwh": 53.57
+   "pv_peak_kwh": 294.95,
+   "pv_off_kwh": 43.02
   },
   {
    "d": "2026-07-03",
@@ -2447,8 +2454,8 @@
    "self_kwh": 306.0,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 289.54,
-   "pv_off_kwh": 54.54
+   "pv_peak_kwh": 300.28,
+   "pv_off_kwh": 43.8
   },
   {
    "d": "2026-07-04",
@@ -2489,8 +2496,8 @@
    "self_kwh": 208.6,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 181.98,
-   "pv_off_kwh": 34.28
+   "pv_peak_kwh": 188.73,
+   "pv_off_kwh": 27.53
   },
   {
    "d": "2026-07-07",
@@ -2503,8 +2510,8 @@
    "self_kwh": 304.0,
    "peak_kw": 65.99,
    "workday": true,
-   "pv_peak_kwh": 279.05,
-   "pv_off_kwh": 52.56
+   "pv_peak_kwh": 289.4,
+   "pv_off_kwh": 42.21
   },
   {
    "d": "2026-07-08",
@@ -2517,8 +2524,8 @@
    "self_kwh": 250.58,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 230.5,
-   "pv_off_kwh": 43.42
+   "pv_peak_kwh": 239.05,
+   "pv_off_kwh": 34.87
   },
   {
    "d": "2026-07-09",
@@ -2531,8 +2538,8 @@
    "self_kwh": 266.71,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 258.31,
-   "pv_off_kwh": 48.65
+   "pv_peak_kwh": 267.88,
+   "pv_off_kwh": 39.08
   },
   {
    "d": "2026-07-10",
@@ -2545,8 +2552,8 @@
    "self_kwh": 288.38,
    "peak_kw": 56.72,
    "workday": true,
-   "pv_peak_kwh": 261.98,
-   "pv_off_kwh": 49.34
+   "pv_peak_kwh": 271.69,
+   "pv_off_kwh": 39.63
   },
   {
    "d": "2026-07-11",
@@ -2587,8 +2594,8 @@
    "self_kwh": 371.08,
    "peak_kw": 65.99,
    "workday": true,
-   "pv_peak_kwh": 345.49,
-   "pv_off_kwh": 65.08
+   "pv_peak_kwh": 358.3,
+   "pv_off_kwh": 52.27
   },
   {
    "d": "2026-07-14",
@@ -2601,8 +2608,8 @@
    "self_kwh": 290.42,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 298.25,
-   "pv_off_kwh": 56.18
+   "pv_peak_kwh": 309.31,
+   "pv_off_kwh": 45.12
   },
   {
    "d": "2026-07-15",
@@ -2615,8 +2622,8 @@
    "self_kwh": 335.61,
    "peak_kw": 65.99,
    "workday": true,
-   "pv_peak_kwh": 326.48,
-   "pv_off_kwh": 61.49
+   "pv_peak_kwh": 338.58,
+   "pv_off_kwh": 49.39
   },
   {
    "d": "2026-07-16",
@@ -2629,8 +2636,8 @@
    "self_kwh": 306.03,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 296.24,
-   "pv_off_kwh": 55.8
+   "pv_peak_kwh": 307.23,
+   "pv_off_kwh": 44.81
   },
   {
    "d": "2026-07-17",
@@ -2643,8 +2650,8 @@
    "self_kwh": 323.81,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 305.76,
-   "pv_off_kwh": 57.59
+   "pv_peak_kwh": 317.1,
+   "pv_off_kwh": 46.25
   },
   {
    "d": "2026-07-18",
@@ -2685,8 +2692,8 @@
    "self_kwh": 399.96,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 397.61,
-   "pv_off_kwh": 74.89
+   "pv_peak_kwh": 412.35,
+   "pv_off_kwh": 60.15
   },
   {
    "d": "2026-07-21",
@@ -2699,8 +2706,8 @@
    "self_kwh": 321.52,
    "peak_kw": 65.99,
    "workday": true,
-   "pv_peak_kwh": 295.8,
-   "pv_off_kwh": 55.72
+   "pv_peak_kwh": 306.77,
+   "pv_off_kwh": 44.75
   },
   {
    "d": "2026-07-22",
@@ -2713,8 +2720,8 @@
    "self_kwh": 308.7,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 274.77,
-   "pv_off_kwh": 51.75
+   "pv_peak_kwh": 284.95,
+   "pv_off_kwh": 41.57
   },
   {
    "d": "2026-07-23",
@@ -2727,8 +2734,8 @@
    "self_kwh": 316.63,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 293.09,
-   "pv_off_kwh": 55.21
+   "pv_peak_kwh": 303.96,
+   "pv_off_kwh": 44.34
   },
   {
    "d": "2026-07-24",
@@ -2741,8 +2748,8 @@
    "self_kwh": 367.34,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 378.28,
-   "pv_off_kwh": 71.25
+   "pv_peak_kwh": 392.3,
+   "pv_off_kwh": 57.23
   },
   {
    "d": "2026-07-25",
@@ -2783,8 +2790,8 @@
    "self_kwh": 339.66,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 333.54,
-   "pv_off_kwh": 62.82
+   "pv_peak_kwh": 345.9,
+   "pv_off_kwh": 50.46
   },
   {
    "d": "2026-07-28",
@@ -2839,8 +2846,8 @@
    "self_kwh": 283.91,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 265.64,
-   "pv_off_kwh": 50.03
+   "pv_peak_kwh": 275.49,
+   "pv_off_kwh": 40.18
   },
   {
    "d": "2026-08-01",
@@ -2881,8 +2888,8 @@
    "self_kwh": 361.66,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 351.11,
-   "pv_off_kwh": 66.13
+   "pv_peak_kwh": 364.13,
+   "pv_off_kwh": 53.11
   },
   {
    "d": "2026-08-04",
@@ -2895,8 +2902,8 @@
    "self_kwh": 254.91,
    "peak_kw": 54.48,
    "workday": true,
-   "pv_peak_kwh": 225.41,
-   "pv_off_kwh": 42.46
+   "pv_peak_kwh": 233.77,
+   "pv_off_kwh": 34.1
   },
   {
    "d": "2026-08-05",
@@ -2909,8 +2916,8 @@
    "self_kwh": 267.47,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 260.7,
-   "pv_off_kwh": 49.1
+   "pv_peak_kwh": 270.36,
+   "pv_off_kwh": 39.44
   },
   {
    "d": "2026-08-06",
@@ -2923,8 +2930,8 @@
    "self_kwh": 266.06,
    "peak_kw": 65.28,
    "workday": true,
-   "pv_peak_kwh": 253.22,
-   "pv_off_kwh": 47.7
+   "pv_peak_kwh": 262.61,
+   "pv_off_kwh": 38.31
   },
   {
    "d": "2026-08-07",
@@ -2937,8 +2944,8 @@
    "self_kwh": 276.85,
    "peak_kw": 64.83,
    "workday": true,
-   "pv_peak_kwh": 242.9,
-   "pv_off_kwh": 45.75
+   "pv_peak_kwh": 251.9,
+   "pv_off_kwh": 36.75
   },
   {
    "d": "2026-08-08",
@@ -2979,8 +2986,8 @@
    "self_kwh": 294.29,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 263.96,
-   "pv_off_kwh": 49.72
+   "pv_peak_kwh": 273.75,
+   "pv_off_kwh": 39.93
   },
   {
    "d": "2026-08-11",
@@ -2993,8 +3000,8 @@
    "self_kwh": 270.66,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 232.31,
-   "pv_off_kwh": 43.76
+   "pv_peak_kwh": 240.93,
+   "pv_off_kwh": 35.14
   },
   {
    "d": "2026-08-12",
@@ -3021,8 +3028,8 @@
    "self_kwh": 315.97,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 294.49,
-   "pv_off_kwh": 55.47
+   "pv_peak_kwh": 305.41,
+   "pv_off_kwh": 44.55
   },
   {
    "d": "2026-08-14",
@@ -3035,8 +3042,8 @@
    "self_kwh": 257.06,
    "peak_kw": 54.06,
    "workday": true,
-   "pv_peak_kwh": 219.77,
-   "pv_off_kwh": 41.4
+   "pv_peak_kwh": 227.92,
+   "pv_off_kwh": 33.25
   },
   {
    "d": "2026-08-15",
@@ -3077,8 +3084,8 @@
    "self_kwh": 273.04,
    "peak_kw": 62.67,
    "workday": true,
-   "pv_peak_kwh": 238.19,
-   "pv_off_kwh": 44.87
+   "pv_peak_kwh": 247.03,
+   "pv_off_kwh": 36.03
   },
   {
    "d": "2026-08-18",
@@ -3091,8 +3098,8 @@
    "self_kwh": 341.34,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 341.61,
-   "pv_off_kwh": 64.34
+   "pv_peak_kwh": 354.27,
+   "pv_off_kwh": 51.68
   },
   {
    "d": "2026-08-19",
@@ -3105,8 +3112,8 @@
    "self_kwh": 143.23,
    "peak_kw": 21.94,
    "workday": true,
-   "pv_peak_kwh": 121.11,
-   "pv_off_kwh": 22.81
+   "pv_peak_kwh": 125.6,
+   "pv_off_kwh": 18.32
   },
   {
    "d": "2026-08-20",
@@ -3119,8 +3126,8 @@
    "self_kwh": 169.9,
    "peak_kw": 35.44,
    "workday": true,
-   "pv_peak_kwh": 148.05,
-   "pv_off_kwh": 27.89
+   "pv_peak_kwh": 153.54,
+   "pv_off_kwh": 22.4
   },
   {
    "d": "2026-08-21",
@@ -3133,8 +3140,8 @@
    "self_kwh": 269.58,
    "peak_kw": 49.9,
    "workday": true,
-   "pv_peak_kwh": 248.08,
-   "pv_off_kwh": 46.73
+   "pv_peak_kwh": 257.28,
+   "pv_off_kwh": 37.53
   },
   {
    "d": "2026-08-22",
@@ -3175,8 +3182,8 @@
    "self_kwh": 255.71,
    "peak_kw": 60.55,
    "workday": true,
-   "pv_peak_kwh": 225.13,
-   "pv_off_kwh": 42.4
+   "pv_peak_kwh": 233.47,
+   "pv_off_kwh": 34.06
   },
   {
    "d": "2026-08-25",
@@ -3189,8 +3196,8 @@
    "self_kwh": 182.95,
    "peak_kw": 32.62,
    "workday": true,
-   "pv_peak_kwh": 154.39,
-   "pv_off_kwh": 29.08
+   "pv_peak_kwh": 160.11,
+   "pv_off_kwh": 23.36
   },
   {
    "d": "2026-08-26",
@@ -3203,8 +3210,8 @@
    "self_kwh": 288.1,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 303.21,
-   "pv_off_kwh": 57.11
+   "pv_peak_kwh": 314.45,
+   "pv_off_kwh": 45.87
   },
   {
    "d": "2026-08-27",
@@ -3217,8 +3224,8 @@
    "self_kwh": 303.63,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 288.5,
-   "pv_off_kwh": 54.34
+   "pv_peak_kwh": 299.2,
+   "pv_off_kwh": 43.64
   },
   {
    "d": "2026-08-28",
@@ -3231,8 +3238,8 @@
    "self_kwh": 270.95,
    "peak_kw": 54.81,
    "workday": true,
-   "pv_peak_kwh": 232.76,
-   "pv_off_kwh": 43.84
+   "pv_peak_kwh": 241.39,
+   "pv_off_kwh": 35.21
   },
   {
    "d": "2026-08-29",
@@ -3273,8 +3280,8 @@
    "self_kwh": 276.72,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 262.99,
-   "pv_off_kwh": 49.53
+   "pv_peak_kwh": 272.74,
+   "pv_off_kwh": 39.78
   },
   {
    "d": "2026-09-01",
@@ -3287,8 +3294,8 @@
    "self_kwh": 264.95,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 247.38,
-   "pv_off_kwh": 46.59
+   "pv_peak_kwh": 256.55,
+   "pv_off_kwh": 37.42
   },
   {
    "d": "2026-09-02",
@@ -3301,8 +3308,8 @@
    "self_kwh": 321.39,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 347.62,
-   "pv_off_kwh": 65.48
+   "pv_peak_kwh": 360.51,
+   "pv_off_kwh": 52.59
   },
   {
    "d": "2026-09-03",
@@ -3315,8 +3322,8 @@
    "self_kwh": 327.54,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 351.17,
-   "pv_off_kwh": 66.15
+   "pv_peak_kwh": 364.2,
+   "pv_off_kwh": 53.12
   },
   {
    "d": "2026-09-04",
@@ -3329,8 +3336,8 @@
    "self_kwh": 323.43,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 322.23,
-   "pv_off_kwh": 60.69
+   "pv_peak_kwh": 334.17,
+   "pv_off_kwh": 48.75
   },
   {
    "d": "2026-09-05",
@@ -3371,8 +3378,8 @@
    "self_kwh": 301.66,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 284.5,
-   "pv_off_kwh": 53.59
+   "pv_peak_kwh": 295.05,
+   "pv_off_kwh": 43.04
   },
   {
    "d": "2026-09-08",
@@ -3385,8 +3392,8 @@
    "self_kwh": 311.35,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 298.56,
-   "pv_off_kwh": 56.24
+   "pv_peak_kwh": 309.63,
+   "pv_off_kwh": 45.17
   },
   {
    "d": "2026-09-09",
@@ -3399,8 +3406,8 @@
    "self_kwh": 308.28,
    "peak_kw": 56.79,
    "workday": true,
-   "pv_peak_kwh": 271.51,
-   "pv_off_kwh": 51.14
+   "pv_peak_kwh": 281.58,
+   "pv_off_kwh": 41.07
   },
   {
    "d": "2026-09-10",
@@ -3413,8 +3420,8 @@
    "self_kwh": 111.26,
    "peak_kw": 55.0,
    "workday": true,
-   "pv_peak_kwh": 103.18,
-   "pv_off_kwh": 19.44
+   "pv_peak_kwh": 107.01,
+   "pv_off_kwh": 15.61
   },
   {
    "d": "2026-09-11",
@@ -3427,8 +3434,8 @@
    "self_kwh": 298.51,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 324.92,
-   "pv_off_kwh": 61.2
+   "pv_peak_kwh": 336.97,
+   "pv_off_kwh": 49.15
   },
   {
    "d": "2026-09-12",
@@ -3469,8 +3476,8 @@
    "self_kwh": 204.73,
    "peak_kw": 60.22,
    "workday": true,
-   "pv_peak_kwh": 182.21,
-   "pv_off_kwh": 34.32
+   "pv_peak_kwh": 188.97,
+   "pv_off_kwh": 27.56
   },
   {
    "d": "2026-09-15",
@@ -3483,8 +3490,8 @@
    "self_kwh": 193.82,
    "peak_kw": 47.19,
    "workday": true,
-   "pv_peak_kwh": 174.23,
-   "pv_off_kwh": 32.82
+   "pv_peak_kwh": 180.69,
+   "pv_off_kwh": 26.36
   },
   {
    "d": "2026-09-16",
@@ -3497,8 +3504,8 @@
    "self_kwh": 294.48,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 317.79,
-   "pv_off_kwh": 59.86
+   "pv_peak_kwh": 329.58,
+   "pv_off_kwh": 48.07
   },
   {
    "d": "2026-09-17",
@@ -3511,8 +3518,8 @@
    "self_kwh": 273.08,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 293.39,
-   "pv_off_kwh": 55.26
+   "pv_peak_kwh": 304.27,
+   "pv_off_kwh": 44.38
   },
   {
    "d": "2026-09-18",
@@ -3525,8 +3532,8 @@
    "self_kwh": 289.67,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 294.0,
-   "pv_off_kwh": 55.38
+   "pv_peak_kwh": 304.9,
+   "pv_off_kwh": 44.48
   },
   {
    "d": "2026-09-19",
@@ -3567,8 +3574,8 @@
    "self_kwh": 262.32,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 263.06,
-   "pv_off_kwh": 49.55
+   "pv_peak_kwh": 272.81,
+   "pv_off_kwh": 39.8
   },
   {
    "d": "2026-09-22",
@@ -3581,8 +3588,8 @@
    "self_kwh": 271.29,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 320.56,
-   "pv_off_kwh": 60.38
+   "pv_peak_kwh": 332.45,
+   "pv_off_kwh": 48.49
   },
   {
    "d": "2026-09-23",
@@ -3595,8 +3602,8 @@
    "self_kwh": 286.74,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 292.66,
-   "pv_off_kwh": 55.12
+   "pv_peak_kwh": 303.51,
+   "pv_off_kwh": 44.27
   },
   {
    "d": "2026-09-24",
@@ -3609,8 +3616,8 @@
    "self_kwh": 191.02,
    "peak_kw": 62.82,
    "workday": true,
-   "pv_peak_kwh": 165.5,
-   "pv_off_kwh": 31.17
+   "pv_peak_kwh": 171.63,
+   "pv_off_kwh": 25.04
   },
   {
    "d": "2026-09-25",
@@ -3623,8 +3630,8 @@
    "self_kwh": 134.18,
    "peak_kw": 56.96,
    "workday": true,
-   "pv_peak_kwh": 123.21,
-   "pv_off_kwh": 23.21
+   "pv_peak_kwh": 127.78,
+   "pv_off_kwh": 18.64
   },
   {
    "d": "2026-09-26",
@@ -3665,8 +3672,8 @@
    "self_kwh": 199.78,
    "peak_kw": 52.62,
    "workday": true,
-   "pv_peak_kwh": 180.54,
-   "pv_off_kwh": 34.01
+   "pv_peak_kwh": 187.24,
+   "pv_off_kwh": 27.31
   },
   {
    "d": "2026-09-29",
@@ -3679,8 +3686,8 @@
    "self_kwh": 296.24,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 336.47,
-   "pv_off_kwh": 63.37
+   "pv_peak_kwh": 348.94,
+   "pv_off_kwh": 50.9
   },
   {
    "d": "2026-09-30",
@@ -3693,8 +3700,8 @@
    "self_kwh": 309.69,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 334.38,
-   "pv_off_kwh": 62.98
+   "pv_peak_kwh": 346.78,
+   "pv_off_kwh": 50.58
   },
   {
    "d": "2026-10-01",
@@ -3707,8 +3714,8 @@
    "self_kwh": 329.81,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 342.34,
-   "pv_off_kwh": 64.48
+   "pv_peak_kwh": 355.03,
+   "pv_off_kwh": 51.79
   },
   {
    "d": "2026-10-02",
@@ -3721,8 +3728,8 @@
    "self_kwh": 314.26,
    "peak_kw": 65.47,
    "workday": true,
-   "pv_peak_kwh": 313.3,
-   "pv_off_kwh": 59.01
+   "pv_peak_kwh": 324.91,
+   "pv_off_kwh": 47.4
   },
   {
    "d": "2026-10-03",
@@ -3763,8 +3770,8 @@
    "self_kwh": 275.66,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 258.55,
-   "pv_off_kwh": 48.7
+   "pv_peak_kwh": 268.14,
+   "pv_off_kwh": 39.11
   },
   {
    "d": "2026-10-06",
@@ -3777,8 +3784,8 @@
    "self_kwh": 265.1,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 266.28,
-   "pv_off_kwh": 50.15
+   "pv_peak_kwh": 276.15,
+   "pv_off_kwh": 40.28
   },
   {
    "d": "2026-10-07",
@@ -3791,8 +3798,8 @@
    "self_kwh": 312.47,
    "peak_kw": 65.37,
    "workday": true,
-   "pv_peak_kwh": 357.5,
-   "pv_off_kwh": 67.34
+   "pv_peak_kwh": 370.76,
+   "pv_off_kwh": 54.08
   },
   {
    "d": "2026-10-08",
@@ -3805,8 +3812,8 @@
    "self_kwh": 293.23,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 289.54,
-   "pv_off_kwh": 54.54
+   "pv_peak_kwh": 300.28,
+   "pv_off_kwh": 43.8
   },
   {
    "d": "2026-10-09",
@@ -3819,8 +3826,8 @@
    "self_kwh": 288.6,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 305.49,
-   "pv_off_kwh": 57.54
+   "pv_peak_kwh": 316.82,
+   "pv_off_kwh": 46.21
   },
   {
    "d": "2026-10-10",
@@ -3861,8 +3868,8 @@
    "self_kwh": 350.68,
    "peak_kw": 61.72,
    "workday": true,
-   "pv_peak_kwh": 358.55,
-   "pv_off_kwh": 67.53
+   "pv_peak_kwh": 371.84,
+   "pv_off_kwh": 54.24
   },
   {
    "d": "2026-10-13",
@@ -3889,8 +3896,8 @@
    "self_kwh": 191.02,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 195.98,
-   "pv_off_kwh": 36.91
+   "pv_peak_kwh": 203.24,
+   "pv_off_kwh": 29.65
   },
   {
    "d": "2026-10-15",
@@ -3903,8 +3910,8 @@
    "self_kwh": 278.52,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 279.77,
-   "pv_off_kwh": 52.69
+   "pv_peak_kwh": 290.14,
+   "pv_off_kwh": 42.32
   },
   {
    "d": "2026-10-16",
@@ -3917,8 +3924,8 @@
    "self_kwh": 227.09,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 225.33,
-   "pv_off_kwh": 42.44
+   "pv_peak_kwh": 233.68,
+   "pv_off_kwh": 34.09
   },
   {
    "d": "2026-10-17",
@@ -3959,8 +3966,8 @@
    "complete": true,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 296.81,
-   "pv_off_kwh": 55.91
+   "pv_peak_kwh": 307.82,
+   "pv_off_kwh": 44.9
   },
   {
    "d": "2026-10-20",
@@ -3973,8 +3980,8 @@
    "self_kwh": 340.6,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 327.75,
-   "pv_off_kwh": 61.73
+   "pv_peak_kwh": 339.9,
+   "pv_off_kwh": 49.58
   },
   {
    "d": "2026-10-21",
@@ -3987,8 +3994,8 @@
    "self_kwh": 300.58,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 291.13,
-   "pv_off_kwh": 54.83
+   "pv_peak_kwh": 301.92,
+   "pv_off_kwh": 44.04
   },
   {
    "d": "2026-10-22",
@@ -4001,8 +4008,8 @@
    "self_kwh": 290.99,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 290.76,
-   "pv_off_kwh": 54.77
+   "pv_peak_kwh": 301.54,
+   "pv_off_kwh": 43.99
   },
   {
    "d": "2026-10-23",
@@ -4057,8 +4064,8 @@
    "self_kwh": 242.69,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 216.27,
-   "pv_off_kwh": 40.74
+   "pv_peak_kwh": 224.29,
+   "pv_off_kwh": 32.72
   },
   {
    "d": "2026-10-27",
@@ -4071,8 +4078,8 @@
    "self_kwh": 318.45,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 318.63,
-   "pv_off_kwh": 60.01
+   "pv_peak_kwh": 330.44,
+   "pv_off_kwh": 48.2
   },
   {
    "d": "2026-10-28",
@@ -4085,8 +4092,8 @@
    "self_kwh": 298.75,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 287.38,
-   "pv_off_kwh": 54.13
+   "pv_peak_kwh": 298.04,
+   "pv_off_kwh": 43.47
   },
   {
    "d": "2026-10-29",
@@ -4099,8 +4106,8 @@
    "self_kwh": 261.53,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 259.7,
-   "pv_off_kwh": 48.91
+   "pv_peak_kwh": 269.32,
+   "pv_off_kwh": 39.29
   },
   {
    "d": "2026-10-30",
@@ -4113,8 +4120,8 @@
    "self_kwh": 292.14,
    "peak_kw": 65.99,
    "workday": true,
-   "pv_peak_kwh": 275.98,
-   "pv_off_kwh": 51.98
+   "pv_peak_kwh": 286.21,
+   "pv_off_kwh": 41.75
   },
   {
    "d": "2026-10-31",
@@ -4155,8 +4162,8 @@
    "self_kwh": 310.22,
    "peak_kw": 65.95,
    "workday": true,
-   "pv_peak_kwh": 307.16,
-   "pv_off_kwh": 57.86
+   "pv_peak_kwh": 318.55,
+   "pv_off_kwh": 46.47
   },
   {
    "d": "2026-11-03",
@@ -4169,8 +4176,8 @@
    "self_kwh": 310.87,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 316.03,
-   "pv_off_kwh": 59.52
+   "pv_peak_kwh": 327.74,
+   "pv_off_kwh": 47.81
   },
   {
    "d": "2026-11-04",
@@ -4183,8 +4190,8 @@
    "self_kwh": 275.47,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 270.65,
-   "pv_off_kwh": 50.98
+   "pv_peak_kwh": 280.69,
+   "pv_off_kwh": 40.94
   },
   {
    "d": "2026-11-05",
@@ -4197,8 +4204,8 @@
    "self_kwh": 278.56,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 260.61,
-   "pv_off_kwh": 49.09
+   "pv_peak_kwh": 270.28,
+   "pv_off_kwh": 39.42
   },
   {
    "d": "2026-11-06",
@@ -4211,8 +4218,8 @@
    "self_kwh": 266.65,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 295.02,
-   "pv_off_kwh": 55.57
+   "pv_peak_kwh": 305.96,
+   "pv_off_kwh": 44.63
   },
   {
    "d": "2026-11-07",
@@ -4253,8 +4260,8 @@
    "self_kwh": 289.24,
    "peak_kw": 65.84,
    "workday": true,
-   "pv_peak_kwh": 311.51,
-   "pv_off_kwh": 58.68
+   "pv_peak_kwh": 323.06,
+   "pv_off_kwh": 47.13
   },
   {
    "d": "2026-11-10",
@@ -4267,8 +4274,8 @@
    "self_kwh": 276.22,
    "peak_kw": 63.88,
    "workday": true,
-   "pv_peak_kwh": 337.5,
-   "pv_off_kwh": 63.57
+   "pv_peak_kwh": 350.01,
+   "pv_off_kwh": 51.06
   },
   {
    "d": "2026-11-11",
@@ -4281,8 +4288,8 @@
    "self_kwh": 198.93,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 248.07,
-   "pv_off_kwh": 46.72
+   "pv_peak_kwh": 257.26,
+   "pv_off_kwh": 37.53
   },
   {
    "d": "2026-11-12",
@@ -4295,8 +4302,8 @@
    "self_kwh": 208.53,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 249.28,
-   "pv_off_kwh": 46.95
+   "pv_peak_kwh": 258.52,
+   "pv_off_kwh": 37.71
   },
   {
    "d": "2026-11-13",
@@ -4309,8 +4316,8 @@
    "self_kwh": 227.13,
    "peak_kw": 65.99,
    "workday": true,
-   "pv_peak_kwh": 226.84,
-   "pv_off_kwh": 42.73
+   "pv_peak_kwh": 235.25,
+   "pv_off_kwh": 34.32
   },
   {
    "d": "2026-11-14",
@@ -4351,8 +4358,8 @@
    "self_kwh": 290.2,
    "peak_kw": 64.79,
    "workday": true,
-   "pv_peak_kwh": 273.13,
-   "pv_off_kwh": 51.45
+   "pv_peak_kwh": 283.26,
+   "pv_off_kwh": 41.32
   },
   {
    "d": "2026-11-17",
@@ -4365,8 +4372,8 @@
    "self_kwh": 235.78,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 260.07,
-   "pv_off_kwh": 48.99
+   "pv_peak_kwh": 269.72,
+   "pv_off_kwh": 39.34
   },
   {
    "d": "2026-11-18",
@@ -4379,8 +4386,8 @@
    "self_kwh": 253.48,
    "peak_kw": 63.64,
    "workday": true,
-   "pv_peak_kwh": 255.45,
-   "pv_off_kwh": 48.11
+   "pv_peak_kwh": 264.92,
+   "pv_off_kwh": 38.64
   },
   {
    "d": "2026-11-19",
@@ -4393,8 +4400,8 @@
    "self_kwh": 278.01,
    "peak_kw": 66.0,
    "workday": true,
-   "pv_peak_kwh": 294.74,
-   "pv_off_kwh": 55.51
+   "pv_peak_kwh": 305.66,
+   "pv_off_kwh": 44.59
   },
   {
    "d": "2026-11-20",
@@ -4407,8 +4414,8 @@
    "self_kwh": 291.61,
    "peak_kw": 63.29,
    "workday": true,
-   "pv_peak_kwh": 313.08,
-   "pv_off_kwh": 58.97
+   "pv_peak_kwh": 324.69,
+   "pv_off_kwh": 47.36
   },
   {
    "d": "2026-11-21",
@@ -4449,8 +4456,8 @@
    "self_kwh": 285.17,
    "peak_kw": 55.94,
    "workday": true,
-   "pv_peak_kwh": 299.08,
-   "pv_off_kwh": 56.33
+   "pv_peak_kwh": 310.17,
+   "pv_off_kwh": 45.24
   },
   {
    "d": "2026-11-24",
@@ -4463,8 +4470,8 @@
    "self_kwh": 290.86,
    "peak_kw": 59.94,
    "workday": true,
-   "pv_peak_kwh": 306.44,
-   "pv_off_kwh": 57.72
+   "pv_peak_kwh": 317.8,
+   "pv_off_kwh": 46.36
   },
   {
    "d": "2026-11-25",
@@ -4477,8 +4484,8 @@
    "self_kwh": 264.72,
    "peak_kw": 57.14,
    "workday": true,
-   "pv_peak_kwh": 289.84,
-   "pv_off_kwh": 54.59
+   "pv_peak_kwh": 300.58,
+   "pv_off_kwh": 43.85
   },
   {
    "d": "2026-11-26",
@@ -4491,8 +4498,8 @@
    "self_kwh": 270.03,
    "peak_kw": 55.45,
    "workday": true,
-   "pv_peak_kwh": 312.28,
-   "pv_off_kwh": 58.82
+   "pv_peak_kwh": 323.86,
+   "pv_off_kwh": 47.24
   },
   {
    "d": "2026-11-27",
@@ -4505,8 +4512,8 @@
    "self_kwh": 277.09,
    "peak_kw": 57.88,
    "workday": true,
-   "pv_peak_kwh": 310.92,
-   "pv_off_kwh": 58.56
+   "pv_peak_kwh": 322.45,
+   "pv_off_kwh": 47.03
   },
   {
    "d": "2026-11-28",
@@ -4547,8 +4554,8 @@
    "self_kwh": 215.17,
    "peak_kw": 64.9,
    "workday": true,
-   "pv_peak_kwh": 223.44,
-   "pv_off_kwh": 42.09
+   "pv_peak_kwh": 231.73,
+   "pv_off_kwh": 33.8
   },
   {
    "d": "2026-12-01",
@@ -4561,8 +4568,8 @@
    "self_kwh": 239.75,
    "peak_kw": 61.21,
    "workday": true,
-   "pv_peak_kwh": 244.93,
-   "pv_off_kwh": 46.13
+   "pv_peak_kwh": 254.01,
+   "pv_off_kwh": 37.05
   },
   {
    "d": "2026-12-02",
@@ -4575,46 +4582,46 @@
    "self_kwh": 260.65,
    "peak_kw": 63.47,
    "workday": true,
-   "pv_peak_kwh": 281.92,
-   "pv_off_kwh": 53.1
+   "pv_peak_kwh": 292.37,
+   "pv_off_kwh": 42.65
   },
   {
    "d": "2026-12-03",
-   "last_hour": "23:00",
-   "complete": true,
    "pv_kwh": 342.35,
    "export_kwh": 69.16,
    "import_kwh": 227.0,
    "use_kwh": 500.19,
    "self_kwh": 273.19,
+   "last_hour": "23:00",
+   "complete": true,
    "peak_kw": 64.33,
    "workday": true,
-   "pv_peak_kwh": 288.09,
-   "pv_off_kwh": 54.26
+   "pv_peak_kwh": 298.77,
+   "pv_off_kwh": 43.58
   },
   {
    "d": "2026-12-04",
-   "last_hour": "23:00",
-   "complete": true,
    "pv_kwh": 347.68,
    "export_kwh": 69.06,
    "import_kwh": 207.29,
    "use_kwh": 485.91,
    "self_kwh": 278.62,
+   "last_hour": "23:00",
+   "complete": true,
    "peak_kw": 59.77,
    "workday": true,
-   "pv_peak_kwh": 292.57,
-   "pv_off_kwh": 55.11
+   "pv_peak_kwh": 303.42,
+   "pv_off_kwh": 44.26
   },
   {
    "d": "2026-12-05",
-   "last_hour": "23:00",
-   "complete": true,
    "pv_kwh": 351.12,
    "export_kwh": 163.26,
    "import_kwh": 193.18,
    "use_kwh": 381.04,
    "self_kwh": 187.86,
+   "last_hour": "23:00",
+   "complete": true,
    "peak_kw": 58.55,
    "workday": false,
    "pv_peak_kwh": 0.0,
@@ -4622,13 +4629,13 @@
   },
   {
    "d": "2026-12-06",
-   "last_hour": "23:00",
-   "complete": true,
    "pv_kwh": 287.05,
    "export_kwh": 120.06,
    "import_kwh": 198.46,
    "use_kwh": 365.45,
    "self_kwh": 166.99,
+   "last_hour": "23:00",
+   "complete": true,
    "peak_kw": 61.09,
    "workday": false,
    "pv_peak_kwh": 0.0,
@@ -4636,31 +4643,57 @@
   },
   {
    "d": "2026-12-07",
-   "last_hour": "23:00",
-   "complete": true,
    "pv_kwh": 321.13,
    "export_kwh": 152.15,
    "import_kwh": 198.82,
    "use_kwh": 367.8,
    "self_kwh": 168.98,
+   "last_hour": "23:00",
+   "complete": true,
    "peak_kw": 55.01,
    "workday": true,
-   "pv_peak_kwh": 270.23,
-   "pv_off_kwh": 50.9
+   "pv_peak_kwh": 280.25,
+   "pv_off_kwh": 40.88
   },
   {
    "d": "2026-12-08",
-   "last_hour": null,
-   "complete": false,
-   "pv_kwh": 12.7,
-   "export_kwh": 0.05,
-   "import_kwh": 75.83,
-   "use_kwh": 88.48,
-   "self_kwh": 12.65,
+   "pv_kwh": 290.83,
+   "export_kwh": 31.67,
+   "import_kwh": 269.56,
+   "use_kwh": 528.72,
+   "self_kwh": 259.16,
+   "last_hour": "23:00",
+   "complete": true,
    "peak_kw": 22.45,
    "workday": true,
-   "pv_peak_kwh": 10.69,
-   "pv_off_kwh": 2.01
+   "pv_peak_kwh": 253.81,
+   "pv_off_kwh": 37.02
+  },
+  {
+   "d": "2026-12-09",
+   "pv_kwh": 307.78,
+   "export_kwh": 34.66,
+   "import_kwh": 268.49,
+   "use_kwh": 541.61,
+   "self_kwh": 273.12,
+   "last_hour": "23:00",
+   "complete": true,
+   "workday": true,
+   "pv_peak_kwh": 268.6,
+   "pv_off_kwh": 39.18
+  },
+  {
+   "d": "2026-12-10",
+   "pv_kwh": 250.88,
+   "export_kwh": 116.84,
+   "import_kwh": 183.38,
+   "use_kwh": 317.42,
+   "self_kwh": 134.04,
+   "last_hour": "23:00",
+   "complete": true,
+   "workday": true,
+   "pv_peak_kwh": 218.94,
+   "pv_off_kwh": 31.94
   }
  ],
  "monthly": [
@@ -4675,8 +4708,8 @@
    "import_kwh": 1062.52,
    "co2_t": 1.22,
    "peak_kw": 66.0,
-   "pv_peak_kwh": 1513.6,
-   "pv_off_kwh": 1060.97
+   "pv_peak_kwh": 1569.72,
+   "pv_off_kwh": 1004.85
   },
   {
    "m": "2026-02",
@@ -4689,8 +4722,8 @@
    "import_kwh": 4155.76,
    "co2_t": 4.88,
    "peak_kw": 66.0,
-   "pv_peak_kwh": 6212.15,
-   "pv_off_kwh": 4069.68
+   "pv_peak_kwh": 6442.47,
+   "pv_off_kwh": 3839.36
   },
   {
    "m": "2026-03",
@@ -4703,8 +4736,8 @@
    "import_kwh": 5323.35,
    "co2_t": 5.93,
    "peak_kw": 66.0,
-   "pv_peak_kwh": 7080.85,
-   "pv_off_kwh": 5399.68
+   "pv_peak_kwh": 7343.39,
+   "pv_off_kwh": 5137.14
   },
   {
    "m": "2026-04",
@@ -4717,8 +4750,8 @@
    "import_kwh": 6542.17,
    "co2_t": 5.69,
    "peak_kw": 66.0,
-   "pv_peak_kwh": 6036.9,
-   "pv_off_kwh": 5943.43
+   "pv_peak_kwh": 6260.72,
+   "pv_off_kwh": 5719.61
   },
   {
    "m": "2026-05",
@@ -4731,8 +4764,8 @@
    "import_kwh": 7046.25,
    "co2_t": 5.64,
    "peak_kw": 66.0,
-   "pv_peak_kwh": 5940.91,
-   "pv_off_kwh": 5920.51
+   "pv_peak_kwh": 6161.18,
+   "pv_off_kwh": 5700.24
   },
   {
    "m": "2026-06",
@@ -4745,8 +4778,8 @@
    "import_kwh": 7288.41,
    "co2_t": 5.55,
    "peak_kw": 66.0,
-   "pv_peak_kwh": 6780.09,
-   "pv_off_kwh": 4903.24
+   "pv_peak_kwh": 7031.47,
+   "pv_off_kwh": 4651.86
   },
   {
    "m": "2026-07",
@@ -4759,8 +4792,8 @@
    "import_kwh": 7569.32,
    "co2_t": 5.13,
    "peak_kw": 66.0,
-   "pv_peak_kwh": 5867.22,
-   "pv_off_kwh": 4929.37
+   "pv_peak_kwh": 6084.75,
+   "pv_off_kwh": 4711.84
   },
   {
    "m": "2026-08",
@@ -4773,8 +4806,8 @@
    "import_kwh": 7416.0,
    "co2_t": 4.37,
    "peak_kw": 66.0,
-   "pv_peak_kwh": 4907.9,
-   "pv_off_kwh": 4292.26
+   "pv_peak_kwh": 5089.87,
+   "pv_off_kwh": 4110.29
   },
   {
    "m": "2026-09",
@@ -4787,8 +4820,8 @@
    "import_kwh": 6976.38,
    "co2_t": 4.39,
    "peak_kw": 66.0,
-   "pv_peak_kwh": 5829.09,
-   "pv_off_kwh": 3421.14
+   "pv_peak_kwh": 6045.21,
+   "pv_off_kwh": 3205.02
   },
   {
    "m": "2026-10",
@@ -4801,8 +4834,8 @@
    "import_kwh": 7515.58,
    "co2_t": 5.04,
    "peak_kw": 66.0,
-   "pv_peak_kwh": 5757.02,
-   "pv_off_kwh": 4861.79
+   "pv_peak_kwh": 5970.47,
+   "pv_off_kwh": 4648.34
   },
   {
    "m": "2026-11",
@@ -4815,22 +4848,22 @@
    "import_kwh": 6304.77,
    "co2_t": 4.79,
    "peak_kw": 66.0,
-   "pv_peak_kwh": 5961.14,
-   "pv_off_kwh": 4114.08
+   "pv_peak_kwh": 6182.16,
+   "pv_off_kwh": 3893.06
   },
   {
    "m": "2026-12",
-   "days": 8,
+   "days": 10,
    "days_in_month": 31,
-   "pv_kwh": 2288.11,
-   "use_kwh": 3153.8,
-   "self_kwh": 1588.69,
-   "export_kwh": 699.42,
-   "import_kwh": 1565.11,
+   "pv_kwh": 3124.9,
+   "use_kwh": 4453.07,
+   "self_kwh": 2242.36,
+   "export_kwh": 882.54,
+   "import_kwh": 2210.71,
    "co2_t": 1.09,
    "peak_kw": 64.33,
-   "pv_peak_kwh": 1388.42,
-   "pv_off_kwh": 899.69
+   "pv_peak_kwh": 2170.17,
+   "pv_off_kwh": 954.73
   }
  ],
  "inverters_date": "2026-10-20",
