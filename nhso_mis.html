@@ -274,7 +274,7 @@ font-family:var(--pt-sans);color:var(--pt-ink);max-width:1180px;margin-inline:au
  <div class="fig"><div class="lab">Sum AdjRW ที่ส่งเบิก</div><div class="big" id="t-adj" data-source="ip_send_year" data-field="adjrw" data-where="fy=2569">—</div><div class="d" id="t-adj-d" data-source="ip_send_year" data-field="adjrw_change_pct" data-where="fy=2569">—</div></div>
  <div class="fig"><div class="lab">CMI ตามวันจำหน่าย</div><div class="big" id="t-cmi" data-source="ip_year" data-field="cmi" data-where="fy=2569">—</div><div class="d" id="t-cmi-p" data-source="peer_calc" data-field="median_cmi" data-row="0">—</div></div>
 </div>
-<div class="panel" id="c-ipm"><h3>ผู้ป่วยใน UC รายเดือน</h3><p class="note">ราย ตามเดือนที่จำหน่าย (ID 452) ปีงบ 2565–2570* · เส้นประคือค่าเฉลี่ยต่อเดือนของปีงบ 2569 · แท่งจางเดือนล่าสุดยังส่งข้อมูลไม่ครบ (ส่งได้ภายใน 30 วันหลังจำหน่าย)</p><div class="chart" id="ch-ipm" data-source="ip_month"></div></div>
+<div class="panel" id="c-ipm"><h3>ผู้ป่วยใน UC รายเดือน</h3><p class="note">ราย ตามเดือนที่จำหน่าย (ID 452) ปีงบ 2565–2570* · เส้นประคือค่าเฉลี่ยต่อเดือนของปีงบ 2569 · แท่งจางเดือนล่าสุดยังส่งข้อมูลไม่ครบ (ส่งได้ภายใน 30 วันหลังจำหน่าย)</p><div class="ctl" id="ipm-ctl"><span class="seg" role="group" aria-label="รูปแบบกราฟ"><button data-m="line" aria-pressed="true">ต่อเนื่องรายเดือน</button><button data-m="cmp" aria-pressed="false">เทียบเดือนเดียวกันข้ามปี</button></span><span class="pills" id="ipm-mon" role="group" aria-label="เดือน" hidden style="margin:0;display:none"></span></div><div class="legend" id="lg-ipm" hidden style="display:none"></div><div class="chart" id="ch-ipm" data-source="ip_month"></div><p class="note" id="ipm-cmp-note" hidden style="display:none">ข้อมูลรายเดือนจาก MIS ใช้ได้ตั้งแต่ปีงบ 2565 (ปีงบ 2560–2564 รายงาน ID 452 มีตัวเลขผิดปกติ เช่น ก.ย. 2562 แสดง 26,410 ราย จึงไม่นำมาแสดง)</p></div>
 <div class="grid">
  <div class="panel" id="c-cmi"><h3>CMI ผู้ป่วยใน รายปี</h3><p class="note">AdjRW เฉลี่ยต่อราย ตามวันจำหน่าย (ID 1142) ยิ่งสูงยิ่งได้เงินต่อรายมาก · 2570* คือผู้ป่วยที่จำหน่ายแล้วถึงตอนนี้ (เส้นประ)</p><div class="chart" id="ch-cmi" data-source="ip_year"></div></div>
  <div class="panel" id="c-send"><h3>การส่งข้อมูลผู้ป่วยใน รายเดือน</h3><p class="note">ราย ตามเดือนที่ส่ง ปีงบ 2567–2570* (ID 1226) ส่วนที่ส่งช้าเกิน 30 วันหลังจำหน่ายจะถูกลดอัตราจ่าย</p><div class="legend"><span><i style="background:var(--pt-muted-bar)"></i>ภายใน 30 วัน</span><span><i style="background:var(--pt-bad)"></i>เกิน 30 วัน</span></div><div class="chart" id="ch-send" data-source="ip_send"></div></div>
@@ -507,6 +507,36 @@ function sortable(sel){const t=$(sel);t.querySelectorAll('th').forEach(th=>th.ad
  [...tb.rows].sort((a,b)=>{const x=a.cells[i].textContent,y=b.cells[i].textContent;const nx=num(x),ny=num(y);const c=nx!=null&&ny!=null?nx-ny:x.localeCompare(y,'th');return asc?c:-c}).forEach(r=>tb.appendChild(r))}))}
 ['#tb-peer','#tb-stm','#tb-err','#tb-fee','#tb-opp'].forEach(sortable);
 function setTxt(id,txt,cls){const e=$(id);e.textContent=txt;if(cls){e.classList.remove('ok','bad','warn');e.classList.add(cls)}}
+const IPM={mode:'line',mon:-1},THM=['ต.ค.','พ.ย.','ธ.ค.','ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.'];
+function ipmTip(r){const [y,mo]=r.month.split('-').map(Number);return [THM[r.fi]+' '+y+' (ปีงบ '+r.fy+')'+(r.partial?' ยังส่งข้อมูลไม่ครบ':''),'ผู้ป่วยใน '+nf(r.cases)+' ราย','Sum AdjRW '+n2(r.adjrw),'CMI '+d3.format('.3f')(r.cmi)];}
+function drawIpm(data){
+ const rows=data.map(r=>{const mo=+r.month.slice(5);return {...r,fy:Number(r.fy),fi:mo>=10?mo-10:mo+2}});
+ const el=$('#ch-ipm'),lg=$('#lg-ipm'),mp=$('#ipm-mon'),nt=$('#ipm-cmp-note');
+ const sh=(e,v)=>{e.hidden=!v;e.style.display=v?'':'none'};sh(mp,IPM.mode==='cmp');sh(nt,IPM.mode==='cmp');sh(lg,IPM.mode==='cmp'&&IPM.mon<0);
+ if(!mp.children.length){[['ทุกเดือน',-1],...THM.map((t,i)=>[t,i])].forEach(([t,i])=>{const b=document.createElement('button');b.textContent=t;b.dataset.i=i;b.onclick=()=>{IPM.mon=i;drawIpm(data)};mp.appendChild(b)});}
+ [...mp.children].forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===IPM.mon)));
+ const shade=(fy,ys)=>{const k=ys.indexOf(fy),n=ys.length;return 'color-mix(in srgb,var(--pt-jade) '+Math.round(100-k*(78/Math.max(1,n-1)))+'%,var(--pt-panel))'};
+ if(IPM.mode==='line'){const f69=rows.filter(r=>r.fy===2569),avg=d3.mean(f69,r=>r.cases);
+  bars(el,rows,'month','cases',{xTicks:6,yf:d3.format(',.0f'),mean:{v:avg,label:'เฉลี่ยปีงบ 2569 = '+d3.format(',.0f')(avg)+' ราย/เดือน'},color:r=>r.partial?'color-mix(in srgb,var(--pt-jade) 22%,var(--pt-panel))':r.fy===2570?'var(--pt-jade)':'color-mix(in srgb,var(--pt-jade) 45%,var(--pt-panel))',tip:ipmTip});return;}
+ const ys=[...new Set(rows.map(r=>r.fy))].sort((a,b)=>b-a);
+ if(IPM.mon>=0){const sub=rows.filter(r=>r.fi===IPM.mon).map(r=>({...r,lab:r.fy+(r.partial?'*':'')})).sort((a,b)=>a.fy-b.fy);const full=sub.filter(r=>!r.partial),avg=d3.mean(full,r=>r.cases);
+  bars(el,sub,'lab','cases',{tip0:1,yf:d3.format(',.0f'),mean:full.length?{v:avg,label:'เฉลี่ย '+THM[IPM.mon]+' = '+d3.format(',.0f')(avg)+' ราย'}:null,color:r=>r.partial?'color-mix(in srgb,var(--pt-jade) 22%,var(--pt-panel))':shade(r.fy,ys),tip:r=>{const t=ipmTip(r);if(avg&&!r.partial)t.push((r.cases>=avg?'สูงกว่า':'ต่ำกว่า')+'ค่าเฉลี่ยเดือนนี้ '+d3.format('.1%')(Math.abs(r.cases/avg-1)));return t}});return;}
+ legend('#lg-ipm',ys.map(y=>({n:'ปีงบ '+y+(y===2570?'*':''),c:shade(y,ys)})));
+ el.replaceChildren();const W=el.clientWidth;if(!W)return;const H=270,m={t:12,r:8,b:30,l:46};
+ const svg=d3.select(el).append('svg').attr('width','100%').attr('viewBox',`0 0 ${W} ${H}`);
+ const x0=d3.scaleBand(THM,[m.l,W-m.r]).paddingInner(.18).paddingOuter(.05),x1=d3.scaleBand(ys,[0,x0.bandwidth()]).padding(.12);
+ const y=d3.scaleLinear([0,d3.max(rows,r=>r.cases)*1.1],[H-m.b,m.t]).nice();
+ grid(svg,y,m.l,W-m.r);
+ svg.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(0).tickPadding(8).tickFormat(d3.format(',.0f'))).call(axis).call(g=>g.select('.domain').remove());
+ svg.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x0).tickValues(W<600?THM.filter((d,i)=>i%2===0):THM).tickSize(0).tickPadding(10)).call(axis).call(g=>g.select('.domain').remove());
+ const hl=svg.append('rect').attr('y',m.t).attr('height',H-m.t-m.b).style('fill','var(--pt-grid)').style('opacity',0);
+ const bw=Math.max(1,x1.bandwidth());
+ svg.append('g').selectAll('rect').data(rows).join('rect').attr('x',r=>x0(THM[r.fi])+x1(r.fy)).attr('width',bw).attr('y',r=>y(r.cases)).attr('height',r=>y(0)-y(r.cases)).attr('rx',Math.min(3,bw/2))
+  .style('fill',r=>shade(r.fy,ys)).style('opacity',r=>r.partial?.45:1)
+  .on('mousemove',(ev,r)=>{hl.attr('x',x0(THM[r.fi])+x1(r.fy)-1).attr('width',bw+2).style('opacity',.7);showTip(ev,ipmTip(r))}).on('mouseleave',()=>{hl.style('opacity',0);hide()});
+ hl.lower();}
+document.addEventListener('click',e=>{const b=e.target.closest('#ipm-ctl .seg button');if(!b)return;IPM.mode=b.dataset.m;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const d=dash.data('ip_month');if(d.status==='ok')drawIpm(d.data);});
+
 function legend(id,ser){const lg=$(id);lg.replaceChildren();ser.forEach((s,i)=>{const sp=document.createElement('span');const ic=document.createElement('i');ic.style.background=s.c||PAL[i%PAL.length];sp.append(ic,s.n);lg.appendChild(sp)});}
 
 function draw(){
@@ -536,8 +566,7 @@ function draw(){
  if(isy.status==='ok'){const r=isy.data.find(x=>x.fy===2569);if(r){setTxt('#t-ipv',nf(r.cases)+' ราย');setTxt('#t-adj',nf(r.adjrw));setTxt('#t-ipv-d',pf(r.cases_change_pct)+' จากปี 2568',r.cases_change_pct>=0?'ok':'bad');setTxt('#t-adj-d',pf(r.adjrw_change_pct)+' จากปี 2568',r.adjrw_change_pct>=0?'ok':'bad');}}
  if(pc.status==='ok')setTxt('#t-cmi-p','มัธยฐาน รพ.ขนาดใกล้เคียง '+d3.format('.2f')(pc.data[0].median_cmi));
  if(tab==='ip'){
-  if(ok('ip_month')){const rows=IM.data.map(r=>({...r,fy:Number(r.fy)})),f69=rows.filter(r=>r.fy===2569),avg=d3.mean(f69,r=>r.cases);
-   bars($('#ch-ipm'),rows,'month','cases',{xTicks:6,yf:d3.format(',.0f'),mean:{v:avg,label:'เฉลี่ยปีงบ 2569 = '+d3.format(',.0f')(avg)+' ราย/เดือน'},color:r=>r.partial?'color-mix(in srgb,var(--pt-jade) 22%,var(--pt-panel))':r.fy===2570?'var(--pt-jade)':'color-mix(in srgb,var(--pt-jade) 45%,var(--pt-panel))',tip:r=>[r.month+(r.partial?' (ยังส่งข้อมูลไม่ครบ)':''),'ผู้ป่วยใน '+nf(r.cases)+' ราย','Sum AdjRW '+n2(r.adjrw),'CMI '+d3.format('.3f')(r.cmi)]});}
+  if(ok('ip_month'))drawIpm(IM.data);
   if(ok('ip_year'))lines($('#ch-cmi'),I.data.map(r=>({...r,fy:Number(r.fy)})),'fy',[{k:'cmi',n:'CMI'}],{y0:.5,yf:d3.format('.2f'),vf:d3.format('.3f')});
   if(ok('ip_send')){const rows=S.data.map(r=>({...r,ontime:r.cases-r.late_cases}));
    bars($('#ch-send'),rows,'month','ontime',{stack:'late_cases',xTicks:6,yf:d3.format(',.0f'),color:()=>'var(--pt-muted-bar)',tip:r=>[r.month,'ส่งทั้งหมด '+nf(r.cases)+' ราย','เกิน 30 วัน '+nf(r.late_cases)+' ราย ('+n2(r.late_adjrw)+' AdjRW)']});
