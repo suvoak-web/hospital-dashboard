@@ -1,9 +1,9 @@
 {
   "rules": "aggregate only - no AN/HN/name/DOB",
   "scope_label": "เริ่ม ตุลาคม 2569",
-  "updated": "27 พ.ย. 2569",
+  "updated": "22 ธ.ค. 2569",
   "skipped_summaries": 0,
-  "total_charts": 187,
+  "total_charts": 278,
   "pending_before_scope_start": 38,
   "pdx_by_chapter": [
     {
@@ -405,9 +405,9 @@
       "name": "Electrocardiogram"
     }
   ],
-  "adjrw_after_sum": 134.6398,
-  "adjrw_after_mean": 0.7200,
-  "rw_after_sum": 137.2281,
+  "adjrw_after_sum": 226.9738,
+  "adjrw_after_mean": 0.8165,
+  "rw_after_sum": 230.8183,
   "before_after": {
     "charts": 11,
     "sum_before": 5.9431,
@@ -488,7 +488,7 @@
       "sub": "รายงานผล audit"
     }
   ],
-  "as_of": "2026-11-27+07:00",
+  "as_of": "2026-12-22+07:00",
   "data_source": "TGrp6305 (DBF after/before rows; DRG/AdjRW cross-checked against the appended TGrp6305 page in each summary PDF). No AI estimates.",
   "icd9_name_source": "TGrp6305 procedure table c63proc.dbf (DESC field); Thai names not available in a real local source",
   "by_month": [
@@ -615,6 +615,101 @@
         }
       ],
       "top_icd9_name_note": "Names filled from TGrp6305 procedure table c63proc.dbf (DESC field). Procedure mention total is 117."
+    },
+    {
+      "month": "2569-12",
+      "unique_summaries": 92,
+      "completed": 91,
+      "pending": 1,
+      "pending_reasons": {
+        "no_tgrp_result": 1
+      },
+      "adjrw_after_sum": 92.3340,
+      "adjrw_after_mean": 1.0147,
+      "rw_after_sum": 93.5902,
+      "tgrp_coverage": "91/92",
+      "final_warn_err": {
+        "warn": 0,
+        "err": 0
+      },
+      "pdx_top_codes": [
+        {
+          "code": "N10",
+          "count": 4,
+          "pct": 4.4
+        },
+        {
+          "code": "J10.1",
+          "count": 3,
+          "pct": 3.3
+        },
+        {
+          "code": "N17.9",
+          "count": 3,
+          "pct": 3.3
+        },
+        {
+          "code": "I50.0",
+          "count": 3,
+          "pct": 3.3
+        },
+        {
+          "code": "K92.2",
+          "count": 3,
+          "pct": 3.3
+        }
+      ],
+      "pdx_leading_chapter": {
+        "chapter": "X Respiratory",
+        "count": 20,
+        "pct": 22.0
+      },
+      "sdx_top_codes": [
+        {
+          "code": "I10",
+          "count": 44,
+          "pct": 13.8
+        },
+        {
+          "code": "E87.6",
+          "count": 24,
+          "pct": 7.5
+        },
+        {
+          "code": "E78.9",
+          "count": 23,
+          "pct": 7.2
+        }
+      ],
+      "sdx_top_codes_basis": "pct is of SDx mentions; SDx mention total is 319",
+      "top_icd9": [
+        {
+          "code": "57.94",
+          "count": 16,
+          "name": "Insert indwelling cath"
+        },
+        {
+          "code": "88.76",
+          "count": 8,
+          "name": "Dx ultrasound-abdomen"
+        },
+        {
+          "code": "99.04",
+          "count": 6,
+          "name": "Packed cell transfusion"
+        },
+        {
+          "code": "96.07",
+          "count": 6,
+          "name": "Insert gastric tube NEC"
+        },
+        {
+          "code": "93.39",
+          "count": 6,
+          "name": "Physical therapy NEC"
+        }
+      ],
+      "top_icd9_name_note": "Names filled from TGrp6305 procedure table c63proc.dbf (DESC field). Procedure mention total is 70."
     }
   ],
   "pipeline_queue_not_summarized": {},
@@ -784,9 +879,9 @@
     "backup_copies_in_subfolders": 5,
     "completed_tgrp_page_count_not_1": 1
   },
-  "rw_after_sum_note": "Overall RW = Oct 16.5627 (Oct-only published snapshot; Oct AdjRW still 15.4006) + Nov 120.6654 (27 Nov 2569 handoff, 168 unique charts). Not displayed on the page.",
+  "rw_after_sum_note": "Overall RW = Oct 16.5627 (Oct-only published snapshot; Oct AdjRW still 15.4006) + Nov 120.6654 (27 Nov 2569 handoff, 168 unique charts) + Dec 93.5902 (22 Dec 2569, 91 charts with a TGrp6305 result; the held chart is pending and not included). Not displayed on the page.",
   "unrecomputed_from_12_nov_export": {
-    "note": "These overall (not month-card) fields were not in the 27 Nov 2569 November handoff and were not recomputed. They still reflect an earlier mixed export. The page does not present them as current. August and September stay unpublished. November PDx/SDx/ICD-9 tops on the month card were recomputed from the 168 unique charts.",
+    "note": "These overall (not month-card) fields were not in the 27 Nov 2569 November handoff and were not recomputed. They still reflect an earlier mixed export. The page does not present them as current. August and September stay unpublished. November PDx/SDx/ICD-9 tops on the month card were recomputed from the 168 unique charts. December PDx/SDx/ICD-9 tops on the December month card were computed from the 91 December charts with a TGrp6305 result.",
     "fields": [
       "pdx_by_chapter",
       "pdx_by_block3",
