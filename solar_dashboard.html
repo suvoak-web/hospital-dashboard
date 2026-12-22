@@ -164,6 +164,18 @@ a{color:var(--accent);text-underline-offset:3px}
       <p class="note">ช่วงสาย–บ่ายที่เส้นยุบลงคือช่วงที่โซลาร์ช่วยลดการซื้อไฟ · Peak (TOU) = จ.–ศ. 09:00–22:00 น.</p>
     </div>
   </div>
+  <div class="card" id="billCard" style="margin-top:16px" hidden>
+    <h3>ค่าไฟทั้ง รพ. รายเดือน: จ่ายจริง เทียบกับถ้าไม่มีโซลาร์ (บาท)</h3>
+    <div class="legend"><span><b style="background:#1D6FA4"></b>ค่าไฟที่ รพ. จ่าย (บิลจริง)</span><span><b style="background:#8DB7D6"></b>ค่าไฟที่ รพ. จ่าย (ประมาณการจาก AMI)</span><span><b style="background:var(--solar)"></b>โซลาร์ช่วยประหยัด</span></div>
+    <div class="chart sm"><canvas id="cBill" role="img" aria-label="กราฟค่าไฟรายเดือนของโรงพยาบาล แยกยอดที่จ่ายกับยอดที่โซลาร์ช่วยประหยัด"></canvas></div>
+    <p class="note" id="billNote">&nbsp;</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>เดือน</th><th>ค่าไฟที่จ่าย (฿)</th><th>ที่มา</th><th>โซลาร์ช่วยประหยัด (฿)</th><th>ถ้าไม่มีโซลาร์ (฿)</th><th>ค่าไฟลดลง</th></tr></thead>
+        <tbody id="billRows"></tbody>
+      </table>
+    </div>
+  </div>
   </div>
 
   <div class="group"><h2>รายละเอียดอาคาร ER</h2><span class="meta">ผลิตได้ ใช้เอง และส่งไปอาคารอื่น</span></div>
@@ -498,6 +510,7 @@ function renderGrid(d){
     b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', function(){ show(m); }); chips.appendChild(b);
   });
   show('all');
+  renderBills(d, g);
 
   var hrs = []; for (var h = 0; h < 24; h++) hrs.push((h < 10 ? '0' : '') + h + ':00');
   new Chart($('cProfile'), { type: 'line', data: { labels: hrs, datasets: [
@@ -519,7 +532,7 @@ function renderAdvice(d){
   var outKwh = g && g.zero_intervals ? g.zero_intervals * 66 * 0.25 : 0;
   var both = g ? g.daily.filter(function(x){ return x.total_kwh != null; }) : [];
   var share = both.length ? sum(both, 'pv_kwh') / (sum(both, 'kwh') + sum(both, 'pv_kwh')) * 100 : null;
-  sumParts.push('ระบบโซลาร์อาคาร ER ผลิตไฟได้ <b class="pv">' + fmt(total / 1000, 1) + ' MWh</b> ช่วยประหยัดค่าไฟประมาณ <b>฿' + fmt(total * (sm.pv_kwh ? saveOf(sm) / sm.pv_kwh : OFF_BAHT) - outKwh * OFF_BAHT) + '</b>' + (share != null ? ' คิดเป็น <b>' + fmt(share) + '%</b> ของไฟที่ทั้งโรงพยาบาลใช้' : ''));
+  sumParts.push('ระบบโซลาร์อาคาร ER ผลิตไฟได้ <b class="pv">' + fmt(total / 1000, 1) + ' MWh</b> ช่วยประหยัดค่าไฟประมาณ <b>฿' + fmt(total * (sm.pv_kwh ? saveOf(sm) / sm.pv_kwh : OFF_BAHT) - outKwh * OFF_BAHT) + '</b>' + (share != null ? ' คิดเป็น <b>' + fmt(share) + '%</b> ของไฟที่ทั้งโรงพยาบาลใช้' : '') + (billPct != null ? ' และลดค่าไฟของ รพ. ได้ประมาณ <b>' + fmt(billPct) + '%</b>' : ''));
   var im = d.inverter_monthly || [], maxDiff = 0;
   im.forEach(function(m){ var v = m.items.map(function(x){ return x.kwh || 0; }); if (v.length === 2 && Math.max(v[0], v[1])) maxDiff = Math.max(maxDiff, Math.abs(v[0] - v[1]) / Math.max(v[0], v[1]) * 100); });
   sumParts.push(im.length ? 'อุปกรณ์ทำงานสม่ำเสมอ (อินเวอร์เตอร์สองเครื่องผลิตต่างกันไม่เกิน ' + fmt(maxDiff, 1) + '%)' : '');
@@ -593,6 +606,60 @@ function renderAdvice(d){
     it.bullets.forEach(function(b){ var li = document.createElement('li'); li.textContent = b; ul.appendChild(li); });
     c.appendChild(t); c.appendChild(h); c.appendChild(p); c.appendChild(ul); box.appendChild(c);
   });
+}
+
+var billPct = null;
+// ค่าไฟทั้ง รพ. รายเดือน: บิลจริงถ้ามี ไม่งั้นประมาณการจากมิเตอร์ AMI ด้วยอัตรา TOU เดียวกับบิล
+var RATE_DEMAND = 132.93, SERVICE = 312.24;
+function renderBills(d, g){
+  var bills = {}; (d.bills || []).forEach(function(b){ bills[b.m] = b; });
+  // สัดส่วนหน่วยที่หักมิเตอร์ย่อย (บ้านพัก/แฟลตเจ้าหน้าที่) เฉลี่ยจากบิลจริง
+  var subs = (d.bills || []).filter(function(b){ return b.sub_kwh; }).map(function(b){ return b.sub_kwh / (b.kwh + b.sub_kwh); });
+  var SUB = subs.length ? subs.reduce(function(a, b){ return a + b; }, 0) / subs.length : 0.05;
+  var solar = {}; (d.monthly || []).forEach(function(m){ solar[m.m] = m; });
+  var firstPv = (d.first_date || '').slice(0, 7);
+  function est(a){
+    if (a.max_kw == null) return null;
+    var k = 1 - SUB;
+    return (a.max_kw * k * RATE_DEMAND + a.peak_kwh * k * RATE_PEAK + a.off_kwh * k * RATE_OFF + SERVICE + FT * a.kwh * k) * (1 + VAT);
+  }
+  var rows = [], checks = [];
+  g.monthly.forEach(function(a){
+    var y = Number(a.m.slice(0, 4)), mo = Number(a.m.slice(5, 7)), dim = new Date(y, mo, 0).getDate();
+    // ข้ามเดือนที่โซลาร์ยังไม่เต็มเดือน (เดือนแรกที่เปิดระบบ / เดือนปัจจุบัน) และเดือนที่ AMI ขาดหลายวัน
+    if (!solar[a.m] || solar[a.m].days < dim || a.days < dim - 3) return;
+    var e = est(a), b = bills[a.m];   // วันที่ AMI ไม่ครบ 96 ช่วงยังนับหน่วยที่มีอยู่แล้ว
+    if (b && e) checks.push(Math.abs(e - b.total) / b.total * 100);
+    var paid = b ? b.total : e;
+    if (paid == null) return;
+    var save = saveOf(solar[a.m]) || 0;
+    rows.push({ m: a.m, paid: paid, actual: !!b, save: save, without: paid + save });
+  });
+  if (!rows.length) return;
+  $('billCard').hidden = false;
+  new Chart($('cBill'), { type: 'bar', data: { labels: rows.map(function(r){ return mLabel(r.m); }), datasets: [
+      { label: 'ค่าไฟที่จ่าย', data: rows.map(function(r){ return r.paid; }), backgroundColor: rows.map(function(r){ return r.actual ? '#1D6FA4' : '#8DB7D6'; }), stack: 's' },
+      { label: 'โซลาร์ช่วยประหยัด', data: rows.map(function(r){ return r.save; }), backgroundColor: '#D97706', stack: 's', borderRadius: { topLeft: 3, topRight: 3 } }
+    ] },
+    options: stackedOpts({ label: function(c){ return c.dataset.label + ': ฿' + fmt(c.parsed.y); },
+      footer: function(it){ var r = rows[it[0].dataIndex]; return 'ถ้าไม่มีโซลาร์ ฿' + fmt(r.without) + ' · ลดลง ' + fmt(r.save / r.without * 100, 1) + '%'; } }) });
+  var body = $('billRows'); body.innerHTML = '';
+  var tp = 0, ts = 0;
+  rows.forEach(function(r){
+    tp += r.paid; ts += r.save;
+    var tr = document.createElement('tr');
+    [td(mLabel(r.m, true)), td(fmt(r.paid)), td(r.actual ? 'บิลจริง' : 'ประมาณการ'), td(fmt(r.save)), td(fmt(r.without)), shareCell(r.save / r.without * 100)].forEach(function(c){ tr.appendChild(c); });
+    body.appendChild(tr);
+  });
+  var tr = document.createElement('tr'); tr.className = 'total';
+  [td('รวม ' + rows.length + ' เดือน'), td(fmt(tp)), td(''), td(fmt(ts)), td(fmt(tp + ts)), shareCell(ts / (tp + ts) * 100)].forEach(function(c){ tr.appendChild(c); });
+  body.appendChild(tr);
+  billPct = ts / (tp + ts) * 100;
+  var nActual = rows.filter(function(r){ return r.actual; }).length;
+  $('billNote').textContent = 'เฉลี่ยเดือนละ ฿' + fmt(ts / rows.length) + ' ที่ไม่ต้องจ่าย'
+    + (nActual ? ' · บิลจริง ' + nActual + ' เดือน' : '')
+    + (checks.length ? ' · ตรวจแล้ว ประมาณการจาก AMI ต่างจากบิลจริงไม่เกิน ' + fmt(Math.max.apply(null, checks), 1) + '%' : '')
+    + ' · ประมาณการหักมิเตอร์ย่อยบ้านพักเจ้าหน้าที่ ' + fmt(SUB * 100, 1) + '% และใช้ Ft ' + FT + ' ทุกเดือน';
 }
 </script>
 <script src="credit.js"></script>
