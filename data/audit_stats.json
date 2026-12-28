@@ -1,9 +1,9 @@
 {
   "rules": "aggregate only - no AN/HN/name/DOB",
   "scope_label": "เริ่ม ตุลาคม 2569",
-  "updated": "22 ธ.ค. 2569",
+  "updated": "29 ธ.ค. 2569",
   "skipped_summaries": 0,
-  "total_charts": 279,
+  "total_charts": 336,
   "pending_before_scope_start": 38,
   "pdx_by_chapter": [
     {
@@ -405,9 +405,9 @@
       "name": "Electrocardiogram"
     }
   ],
-  "adjrw_after_sum": 227.2540,
-  "adjrw_after_mean": 0.8145,
-  "rw_after_sum": 231.0985,
+  "adjrw_after_sum": 267.0118,
+  "adjrw_after_mean": 0.7947,
+  "rw_after_sum": 271.2508,
   "before_after": {
     "charts": 11,
     "sum_before": 5.9431,
@@ -488,7 +488,7 @@
       "sub": "รายงานผล audit"
     }
   ],
-  "as_of": "2026-12-22+07:00",
+  "as_of": "2026-12-29+07:00",
   "data_source": "TGrp6305 (DBF after/before rows; DRG/AdjRW cross-checked against the appended TGrp6305 page in each summary PDF). No AI estimates.",
   "icd9_name_source": "TGrp6305 procedure table c63proc.dbf (DESC field); Thai names not available in a real local source",
   "by_month": [
@@ -618,96 +618,101 @@
     },
     {
       "month": "2569-12",
-      "unique_summaries": 92,
-      "completed": 92,
+      "unique_summaries": 149,
+      "completed": 149,
       "pending": 0,
       "pending_reasons": {},
-      "adjrw_after_sum": 92.6142,
-      "adjrw_after_mean": 1.0067,
-      "rw_after_sum": 93.8704,
-      "tgrp_coverage": "92/92",
+      "adjrw_after_sum": 132.3720,
+      "adjrw_after_mean": 0.8884,
+      "rw_after_sum": 134.0227,
+      "tgrp_coverage": "149/149",
       "final_warn_err": {
         "warn": 0,
         "err": 0
       },
       "pdx_top_codes": [
         {
-          "code": "N10",
-          "count": 4,
-          "pct": 4.3
-        },
-        {
-          "code": "Z38.0",
-          "count": 3,
-          "pct": 3.3
-        },
-        {
           "code": "J10.1",
-          "count": 3,
-          "pct": 3.3
+          "count": 7,
+          "pct": 4.7
         },
         {
-          "code": "N17.9",
-          "count": 3,
-          "pct": 3.3
+          "code": "N10",
+          "count": 7,
+          "pct": 4.7
         },
         {
           "code": "I50.0",
-          "count": 3,
-          "pct": 3.3
+          "count": 6,
+          "pct": 4.0
+        },
+        {
+          "code": "S06.00",
+          "count": 6,
+          "pct": 4.0
+        },
+        {
+          "code": "Z38.0",
+          "count": 5,
+          "pct": 3.4
+        },
+        {
+          "code": "N17.9",
+          "count": 5,
+          "pct": 3.4
         }
       ],
       "pdx_leading_chapter": {
         "chapter": "X Respiratory",
-        "count": 20,
-        "pct": 21.7
+        "count": 32,
+        "pct": 21.5
       },
       "sdx_top_codes": [
         {
           "code": "I10",
-          "count": 44,
-          "pct": 13.8
+          "count": 67,
+          "pct": 13.4
+        },
+        {
+          "code": "E87.1",
+          "count": 39,
+          "pct": 7.8
         },
         {
           "code": "E87.6",
-          "count": 24,
-          "pct": 7.5
-        },
-        {
-          "code": "E78.9",
-          "count": 23,
-          "pct": 7.2
+          "count": 37,
+          "pct": 7.4
         }
       ],
-      "sdx_top_codes_basis": "pct is of SDx mentions; SDx mention total is 319",
+      "sdx_top_codes_basis": "pct is of SDx mentions; SDx mention total is 500",
       "top_icd9": [
         {
           "code": "57.94",
-          "count": 16,
+          "count": 22,
           "name": "Insert indwelling cath"
         },
         {
           "code": "88.76",
-          "count": 8,
+          "count": 16,
           "name": "Dx ultrasound-abdomen"
         },
         {
+          "code": "93.57",
+          "count": 13,
+          "name": "Dressing of wound NEC"
+        },
+        {
           "code": "99.04",
-          "count": 6,
+          "count": 10,
           "name": "Packed cell transfusion"
         },
         {
           "code": "96.07",
-          "count": 6,
+          "count": 10,
           "name": "Insert gastric tube NEC"
-        },
-        {
-          "code": "93.39",
-          "count": 6,
-          "name": "Physical therapy NEC"
         }
       ],
-      "top_icd9_name_note": "Names filled from TGrp6305 procedure table c63proc.dbf (DESC field). Procedure mention total is 70."
+      "top_icd9_name_note": "Names filled from TGrp6305 procedure table c63proc.dbf (DESC field). Procedure mention total is 111."
     }
   ],
   "pipeline_queue_not_summarized": {},
@@ -877,9 +882,9 @@
     "backup_copies_in_subfolders": 5,
     "completed_tgrp_page_count_not_1": 1
   },
-  "rw_after_sum_note": "Overall RW = Oct 16.5627 (Oct-only published snapshot; Oct AdjRW still 15.4006) + Nov 120.6654 (27 Nov 2569 handoff, 168 unique charts) + Dec 93.8704 (22 Dec 2569, 92 charts with a TGrp6305 result, including the formerly held chart). Not displayed on the page.",
+  "rw_after_sum_note": "Overall RW = Oct 16.5627 (Oct-only published snapshot; Oct AdjRW still 15.4006) + Nov 120.6654 (27 Nov 2569 handoff, 168 unique charts) + Dec 134.0227 (29 Dec 2569, 149 charts with a TGrp6305 result, including the formerly held chart). Not displayed on the page.",
   "unrecomputed_from_12_nov_export": {
-    "note": "These overall (not month-card) fields were not in the 27 Nov 2569 November handoff and were not recomputed. They still reflect an earlier mixed export. The page does not present them as current. August and September stay unpublished. November PDx/SDx/ICD-9 tops on the month card were recomputed from the 168 unique charts. December PDx/SDx/ICD-9 tops on the December month card were computed from the 92 December charts with a TGrp6305 result.",
+    "note": "These overall (not month-card) fields were not in the 27 Nov 2569 November handoff and were not recomputed. They still reflect an earlier mixed export. The page does not present them as current. August and September stay unpublished. November PDx/SDx/ICD-9 tops on the month card were recomputed from the 168 unique charts. December PDx/SDx/ICD-9 tops on the December month card were computed from the 149 December charts with a TGrp6305 result.",
     "fields": [
       "pdx_by_chapter",
       "pdx_by_block3",
