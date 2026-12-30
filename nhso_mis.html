@@ -104,6 +104,8 @@ font-family:var(--pt-sans);color:var(--pt-ink);max-width:1180px;margin-inline:au
 .pt .seg button[aria-pressed=true]{background:var(--pt-panel);color:var(--pt-ink);box-shadow:0 1px 2px color-mix(in srgb,var(--color-fg) 14%,transparent)}
 .pt #tb-sub td:first-child,.pt #tb-sub th:first-child{position:sticky;left:0;background:var(--pt-panel);z-index:2}
 .pt #tb-sub tbody tr{cursor:pointer}
+.pt #tb-sub tfoot td{font-weight:700;border-top:2px solid var(--pt-ink);border-bottom:0;background:var(--pt-panel)}
+.pt #tb-sub tfoot td.subn::after{content:none}
 .pt #tb-sub td,.pt #tb-sub th{white-space:nowrap}
 .pt #tb-sub td.subn{white-space:normal;min-width:13rem;max-width:20rem;line-height:1.35}
 .pt #tb-sub td.subn::after{content:attr(data-g);display:block;font-size:12px;color:var(--pt-mute)}
@@ -620,7 +622,14 @@ function render(){const all=rows();if(!all.length)return;
   add(x.chg_2569_pct==null?'—':d3.format('+.0%')(x.chg_2569_pct),'n '+(x.chg_2569_pct==null?'na':x.chg_2569_pct>=0?'ok':'bad'));
   const td=add('');const ch=document.createElement('span');ch.className='chip '+(stCls[x.status]||'');ch.textContent=x.status;td.appendChild(ch);
   REST(ys).forEach(yv);
-  tb.appendChild(tr)});}
+  tb.appendChild(tr)});
+ let tf=$('#tb-sub tfoot');if(!tf){tf=document.createElement('tfoot');$('#tb-sub').appendChild(tf);}tf.replaceChildren();
+ if(r.length){const ys=SY(),tr=document.createElement('tr');const add=(t,cls)=>{const td=document.createElement('td');if(cls)td.className=cls;td.textContent=t;tr.appendChild(td);return td};
+  const sum=y=>{const v=r.map(x=>x[unit+'_'+y]).filter(v=>v!=null);return v.length?d3.sum(v):null};
+  const yv=y=>{const s=sum(y);add(s==null?'—':nf(s),s==null?'n na':'n')};
+  add('รวม');add(r.length+' รายการ'+(c?' · '+c:''),'subn');LEAD(ys).forEach(yv);
+  const s68=sum(2568),s69=sum(2569),ch=s68&&s69!=null?s69/s68-1:null;add(ch==null?'—':d3.format('+.0%')(ch),'n '+(ch==null?'na':ch>=0?'ok':'bad'));
+  add('');REST(ys).forEach(yv);tf.appendChild(tr);}}
 function trend(){const el=$('#ch-subtrend');const all=rows();if(!all.length)return;if(!sel)sel=all[0].sub_fund;const x=all.find(r=>r.sub_fund===sel);if(!x)return;
  $('#sub-trend-title').textContent='แนวโน้มรายปี: '+x.name+' ('+x.sub_fund+')';
  el.replaceChildren();const W=el.clientWidth;if(!W)return;const H=250,m={t:20,r:8,b:30,l:52};
